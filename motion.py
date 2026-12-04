@@ -97,7 +97,7 @@ def sfx_whoosh():
     spec *= np.exp(-((np.log(f + 1) - np.log(1400)) ** 2) / 0.6)
     x = np.fft.irfft(spec, n)
     env = np.sin(np.linspace(0, np.pi, n)) ** 2
-    return 0.16 * x / (np.abs(x).max() + 1e-9) * env
+    return 0.08 * x / (np.abs(x).max() + 1e-9) * env
 
 
 def sfx_pop():
@@ -135,24 +135,50 @@ def write_wav(path, x):
 
 
 # ------------------------------------------------------------------ camera plan
+def closeup(e):
+    """Camera (z, cx, cy) that frames one element between the top caption and the bottom subtitles."""
+    x0, y0 = e["pos"]
+    bw, bh = e["size"]
+    top, bottom = 200, H - 150          # free screen area
+    if e["char"]:
+        # medium close-up: head to about the waist, character on the third opposite to where it looks
+        visible = 0.62 * bh
+        z = max(1.3, min(2.3, (bottom - top) / visible))
+        cy = y0 + (H / 2 - top) / z
+        side = -1 if e.get("look", 0) > 0 else (1 if e.get("look", 0) < 0 else 0)
+        cx = x0 + bw / 2 - side * (W * 0.16) / z
+    else:
+        z = max(1.3, min(2.8, W * 0.5 / max(bw, 1), (bottom - top) * 0.85 / max(bh, 1)))
+        mid = (top + bottom) / 2
+        cx, cy = x0 + bw / 2, y0 + bh / 2 + (H / 2 - mid) / z
+    return z, cx, cy
+
+
 def plan_shots(starts, total, elements_per_scene):
     shots = []
     for i, s0 in enumerate(starts):
         s1 = starts[i + 1] if i + 1 < len(starts) else total
         dur = s1 - s0
         n = max(1, math.ceil(dur / SHOT_MAX))
-        targets = [e for e in elements_per_scene[i] if e["char"]] + [e for e in elements_per_scene[i] if not e["char"]]
+        els = elements_per_scene[i]
+        chars = [e for e in els if e["char"]]
+        skip = {"desk", "hole", "court_scene", "podium", "text", "map", "crowd"}
+        props = [e for e in els if not e["char"] and e["size"][0] < W * 0.7 and e.get("kind") not in skip]
+        targets = []
+        for k in range(max(len(chars), len(props))):  # alternate character / prop close-ups
+            if k < len(chars):
+                targets.append(chars[k])
+            if k < len(props):
+                targets.append(props[k])
         for j in range(n):
             a = s0 + dur * j / n
             if j == 0 or not targets:
                 z, cx, cy = 1.1, W / 2, H * 0.55
+            elif j % 3 == 0:
+                z, cx, cy = 1.3, W / 2, H * 0.55   # medium shot every third cut
             else:
-                e = targets[(j - 1) % len(targets)]
-                x0, y0 = e["pos"]
-                bw, bh = e["size"]
-                z = max(1.3, min(2.0, W * 0.6 / max(bw, 1), H * 0.7 / max(bh, 1)))
-                cx, cy = x0 + bw / 2, y0 + bh / 2
-            drift = (-1) ** (i + j) * 22.0
+                z, cx, cy = closeup(targets[(j - 1) % len(targets)])
+            drift = (-1) ** (i + j) * 18.0
             shots.append({"scene": i, "t0": a, "t1": s0 + dur * (j + 1) / n, "z": z, "cx": cx, "cy": cy,
                           "drift": drift, "first": j == 0})
     return shots
@@ -228,7 +254,8 @@ def render(folder, scenes, draw_specs, ff, limit=None):
                 size = (im.width / 2, im.height / 2)
                 del im
                 gc.collect()
-                els.append({"pos": pos, "size": size, "char": is_char, "k": len(els), "bob": kind == "char", "spec": sp})
+                els.append({"pos": pos, "size": size, "char": kind == "char", "k": len(els), "bob": kind == "char",
+                            "spec": sp, "look": float(a_.get("look", 0) or 0), "kind": kind})
                 continue
             e = {"pos": pos, "size": (im.width / 2, im.height / 2), "char": is_char, "k": len(els),
                  "bob": kind == "char", "spec": sp, "im": im}
@@ -270,7 +297,7 @@ def render(folder, scenes, draw_specs, ff, limit=None):
         track[k:k + len(x)] += x
 
     for sh in shots:
-        if sh["t0"] > 0.05:
+        if sh["first"] and sh["t0"] > 0.05 and scenes[sh["scene"]].get("cap"):
             add("whoosh", max(0, sh["t0"] - 0.12))
         if sh["first"]:
             for e in per_scene[sh["scene"]][:3]:
