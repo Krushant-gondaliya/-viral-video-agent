@@ -260,6 +260,11 @@ def render(folder, scenes, draw_specs, ff, limit=None):
             e = {"pos": pos, "size": (im.width / 2, im.height / 2), "char": is_char, "k": len(els),
                  "bob": kind == "char", "spec": sp, "im": im}
             e["blink"] = toon.render_element_hi(sp, blink=True)[0] if kind == "char" else None
+            e["alt"] = None
+            if kind == "char":
+                lk = float(a_.get("look", 0) or 0)
+                alt = (0.25 if lk > 0 else -0.25) if abs(lk) > 0.5 else (0.8 if lk >= 0 else -0.8)
+                e["alt"] = toon.render_element_hi(sp + f" look={alt}")[0]
             els.append(e)
         return els, bg
 
@@ -284,27 +289,46 @@ def render(folder, scenes, draw_specs, ff, limit=None):
         return img_cache[key]
 
     shots = plan_shots(starts, timing["duration"], per_scene)
-    groups = group_words(words)
 
-    # sound effects track
+    # text cards (like the reference: plain yellow screen, big bold word, a prop slides in)
+    cards, last = {}, -99.0
+    for i, sc in enumerate(scenes):
+        cap = sc.get("cap")
+        if not cap:
+            continue
+        s0 = starts[i]
+        s1 = starts[i + 1] if i + 1 < len(starts) else timing["duration"]
+        if s0 - last < 8 or s1 - s0 < 1.6:
+            continue
+        cards[i] = (s0, s0 + min(1.5, 0.45 * (s1 - s0)))
+        last = s0
+    new_shots = []
+    for sh in shots:
+        c = cards.get(sh["scene"])
+        if c and sh["first"]:
+            new_shots.append(dict(sh, card=True, t1=c[1]))
+            if sh["t1"] > c[1] + 0.3:
+                new_shots.append(dict(sh, t0=c[1], first=False, card=False))
+        elif c and sh["t1"] <= c[1]:
+            continue
+        else:
+            new_shots.append(dict(sh, card=False, t0=max(sh["t0"], c[1]) if c else sh["t0"]))
+    shots = new_shots
+    title_font = ImageFont.truetype(str(Path(toon.FONT).parent / "Anton-Regular.ttf"), 150)
+
+    # sound effects: soft whoosh + cash/thump only on text cards
     n_samples = int((total + 1) * SR)
     track = np.zeros(n_samples)
-    fx = {"whoosh": sfx_whoosh(), "pop": sfx_pop(), "thump": sfx_thump(), "cash": sfx_cash()}
+    fx = {"whoosh": sfx_whoosh(), "thump": sfx_thump(), "cash": sfx_cash()}
 
     def add(name, t):
         k = int(t * SR)
         x = fx[name][: max(0, n_samples - k)]
         track[k:k + len(x)] += x
 
-    for sh in shots:
-        if sh["first"] and sh["t0"] > 0.05 and scenes[sh["scene"]].get("cap"):
-            add("whoosh", max(0, sh["t0"] - 0.12))
-        if sh["first"]:
-            for e in per_scene[sh["scene"]][:3]:
-                add("pop", sh["t0"] + 0.1 * e["k"] + 0.03)
-            cap = scenes[sh["scene"]].get("cap")
-            if cap:
-                add("cash" if "$" in cap else "thump", sh["t0"] + 0.05)
+    for i, (c0, _) in cards.items():
+        add("whoosh", max(0, c0 - 0.1))
+        add("cash" if "$" in scenes[i]["cap"] else "thump", c0 + 0.35)
     sfx_path = folder / "sfx.wav"
     write_wav(sfx_path, track)
 
@@ -316,14 +340,58 @@ def render(folder, scenes, draw_specs, ff, limit=None):
            "-c:a", "aac", "-b:a", "192k", "-t", f"{limit:.2f}", "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
-    si, cur_shot, shot_bg, shot_sprites = 0, None, None, None
-    gi, cur_group, group_imgs = 0, None, None
-    cap_scene, cap_im = None, None
+    YELLOW = (250, 204, 60)
+
+    def card_assets(i):
+        cap = scenes[i]["cap"].upper()
+        words_, lines, cur = cap.split(), [], ""
+        for w_ in words_:
+            if cur and title_font.getlength(cur + " " + w_) > W * 0.62:
+                lines.append(cur)
+                cur = w_
+            else:
+                cur = (cur + " " + w_).strip()
+        lines.append(cur)
+        base = Image.new("RGB", (W, H), YELLOW)
+        d = ImageDraw.Draw(base)
+        y = 70
+        for ln in lines:
+            d.text((90, y), ln, font=title_font, fill=(25, 25, 25))
+            y += 175
+        els = scene_images(i)
+        skip = {"desk", "hole", "court_scene", "podium", "text", "map", "crowd"}
+        props = [e for e in els if not e["char"] and e.get("kind", toon.parse(e["spec"])[0]) not in skip]
+        pick = props[0] if props else (els[0] if els else None)
+        prop = None
+        if pick is not None:
+            im = pick["im"]
+            sc = min(H * 0.55 / im.height, W * 0.45 / im.width)
+            prop = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+        return base, prop
+
+    si, cur_shot, shot_canvas, shot_sprites, card = 0, None, None, None, None
     for f in range(int(limit * FPS)):
         t = f / FPS
         while si + 1 < len(shots) and t >= shots[si + 1]["t0"]:
             si += 1
         sh = shots[si]
+        local = t - sh["t0"]
+        dur = max(0.3, sh["t1"] - sh["t0"])
+
+        if sh["card"]:
+            if cur_shot is not sh:
+                cur_shot = sh
+                card = card_assets(sh["scene"])
+            base, prop = card
+            frame = base.copy()
+            if prop is not None:
+                a = ease(local / 0.4)
+                x = W - prop.width - 80 + (1 - a) * (prop.width + 200)
+                y = H - prop.height - 40 + (1 - a) * 260
+                frame.paste(prop, (int(x), int(y)), prop)
+            proc.stdin.write(frame.tobytes())
+            continue
+
         if cur_shot is not sh:
             cur_shot = sh
             z = sh["z"]
@@ -331,85 +399,40 @@ def render(folder, scenes, draw_specs, ff, limit=None):
             if bgk not in bg_cache:
                 bg_cache.clear()
                 bg_cache[bgk] = toon.background(bgk)
-            bgimg = bg_cache[bgk]
-            shot_bg = bgimg.resize((int(W * z), int(H * z)), Image.BILINEAR)
+            big = bg_cache[bgk].resize((int(W * z), int(H * z)), Image.BILINEAR)
+            cx, cy = clamp_center(sh["cx"], sh["cy"], z)
+            ox, oy = int(cx * z - W / 2), int(cy * z - H / 2)
+            shot_canvas = big.crop((ox, oy, ox + W, oy + H))
+            del big
             shot_sprites = []
             for e in scene_images(sh["scene"]):
                 sc = z / 2
                 size = (max(1, int(e["im"].width * sc)), max(1, int(e["im"].height * sc)))
-                im = e["im"].resize(size, Image.LANCZOS)
-                bl = e["blink"].resize(size, Image.LANCZOS) if e["blink"] is not None else None
-                shot_sprites.append((e, im, bl))
-        z = sh["z"]
-        local = t - sh["t0"]
-        cx, cy = clamp_center(sh["cx"] + sh["drift"] * local, sh["cy"], z)
-        ox, oy = int(cx * z - W / 2), int(cy * z - H / 2)
-        frame = shot_bg.crop((ox, oy, ox + W, oy + H))
-        for e, im, bl in shot_sprites:
-            sx = (e["pos"][0] - cx) * z + W / 2
-            sy = (e["pos"][1] - cy) * z + H / 2
+                ims = [e["im"].resize(size, Image.LANCZOS)]
+                for k_ in ("blink", "alt"):
+                    ims.append(e[k_].resize(size, Image.LANCZOS) if e.get(k_) is not None else None)
+                sx = (e["pos"][0] - cx) * z + W / 2
+                sy = (e["pos"][1] - cy) * z + H / 2
+                shot_sprites.append((e, ims, sx, sy))
+        frame = shot_canvas.copy()
+        for e, (im, bl, alt), sx, sy in shot_sprites:
             if e["bob"]:
-                sy += 5 * z * math.sin(2 * math.pi * (t * 0.9 + e["k"] * 0.3))
-                if bl is not None and (t * 0.35 + e["k"] * 0.37) % 1 < 0.045:
-                    im = bl
-            if sh["first"]:
-                appear = sh["t0"] + 0.1 * e["k"]
-                if t < appear:
-                    continue
-                a = (t - appear) / 0.3
-                if a < 1:
-                    s = max(0.05, back(a))
-                    nw, nh = max(1, int(im.width * s)), max(1, int(im.height * s))
-                    im2 = im.resize((nw, nh), Image.BILINEAR)
-                    frame.paste(im2, (int(sx + (im.width - nw) / 2), int(sy + im.height - nh)), im2)
-                    continue
-            frame.paste(im, (int(sx), int(sy)), im)
-
-        # caption at the top (scene keyword)
-        sc_i = sh["scene"]
-        if cap_scene != sc_i:
-            cap_scene = sc_i
-            cap = scenes[sc_i].get("cap")
-            cap_im = text_img(cap, 104, (255, 255, 255), 10) if cap else None
-            cap_t0 = starts[sc_i]
-        if cap_im is not None:
-            a = (t - cap_t0 - 0.05) / 0.35
-            if a > 0:
-                s = max(0.05, back(a)) * (1 + 0.02 * math.sin(t * 5))
-                ang = 6 * (1 - ease(a)) * math.sin(a * 12) if a < 1 else 0
-                im = cap_im.resize((max(1, int(cap_im.width * s)), max(1, int(cap_im.height * s))), Image.BILINEAR)
-                if ang:
-                    im = im.rotate(ang, resample=Image.BILINEAR, expand=True)
-                frame.paste(im, ((W - im.width) // 2, 95 - im.height // 2 + 40), im)
-
-        # narration words at the bottom
-        while gi + 1 < len(groups) and t >= groups[gi + 1]["t0"]:
-            gi += 1
-        g = groups[gi] if groups else None
-        if g and g["t0"] <= t < g["t1"]:
-            if cur_group is not g:
-                cur_group = g
-                group_imgs = [(w, text_img(w[2], 92, (255, 255, 255), 8), text_img(w[2], 92, (255, 214, 60), 8))
-                              for w in g["words"]]
-            space = 26
-            tw = sum(im.width for _, im, _ in group_imgs) + space * (len(group_imgs) - 1)
-            x = (W - tw) / 2
-            base = H - 85
-            pill_h = max(im.height for _, im, _ in group_imgs) + 24
-            pill = Image.new("RGBA", (int(tw + 60), pill_h), (0, 0, 0, 0))
-            ImageDraw.Draw(pill).rounded_rectangle((0, 0, pill.width - 1, pill_h - 1), radius=pill_h // 2, fill=(0, 0, 0, 120))
-            frame.paste(pill, (int(x - 30), int(base - pill_h / 2)), pill)
-            for w, im_w, im_h in group_imgs:
-                if t >= w[0]:
-                    active = w[0] <= t < w[0] + max(w[1], 0.15)
-                    im = im_h if active else im_w
-                    a = (t - w[0]) / 0.12
-                    s = max(0.05, back(a)) if a < 1 else 1.0
-                    if active:
-                        s *= 1.08
-                    im2 = im if s == 1.0 else im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
-                    frame.paste(im2, (int(x + (im.width - im2.width) / 2), int(base - im2.height / 2)), im2)
-                x += im_w.width + space
+                ph = t + e["k"] * 0.7
+                if alt is not None and (ph * 0.45) % 1 > 0.6:
+                    im = alt                                   # glance / eye movement
+                if bl is not None and (ph * 0.33) % 1 < 0.05:
+                    im = bl                                    # blink
+                br = 1 + 0.012 * math.sin(2 * math.pi * ph * 0.5)   # breathing
+                nh = int(im.height * br)
+                im2 = im.resize((im.width, nh), Image.BILINEAR) if nh != im.height else im
+                frame.paste(im2, (int(sx), int(sy + im.height - nh)), im2)
+            else:
+                frame.paste(im, (int(sx), int(sy)), im)
+        # slow push-in during the shot
+        k = 1 + 0.045 * min(1.0, local / dur)
+        bw, bh = W / k, H / k
+        x0, y0 = (W - bw) / 2, (H - bh) / 2
+        frame = frame.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + bw, y0 + bh))
 
         proc.stdin.write(frame.tobytes())
         if f % (FPS * 30) == 0:
