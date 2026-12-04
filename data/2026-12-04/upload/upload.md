@@ -30,3 +30,12 @@ toys r us, toys r us bankruptcy, what happened to toys r us, leveraged buyout, b
 - Audience: Not made for kids
 - Language: English
 - Altered/synthetic content: Yes (AI voice)
+
+# THUMBNAIL (competitor analysis, 2026-12-04)
+Top Toys R Us videos: Dylan Jardon 6.4M, Company Man 2.8M, CNBC 1.9M, WSJ 1.3M, Infographics Show 696K ("The Scam That Killed Toys R Us").
+What works: store name big and readable, 2-3 word text with thick outline, a "killer"/"what happened" hook,
+sad store or crying mascot, red arrow or "going out of business" sign. Most are dark or red; yellow stands out.
+- thumb_A.png  "IT WASN'T AMAZON"  (main: goes against what people believe -> curiosity)
+- thumb_B.png  "THE REAL KILLER"   (dark version, like the Infographics Show hook)
+- thumb_C.png  "KILLED BY DEBT"
+Upload A, B and C in YouTube Studio "Test & compare" so YouTube picks the winner.
