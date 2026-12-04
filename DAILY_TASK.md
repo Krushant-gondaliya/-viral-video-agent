@@ -28,7 +28,10 @@ In the language from config.yaml. Include:
 - Hook (first 3 seconds; must stop the scroll), body, ending with a loop or question
 - Scene-by-scene visual notes (stock footage / AI image prompts) next to each line
 - Description, 5 hashtags, 10 tags
-- For `shorts`: 120-160 spoken words. For `longform`: 700-1100 words.
+- For `shorts`: 120-160 spoken words. For `longform`: 1800-2500 words (12-17 min),
+  structured as: hook + promise (0-30s), backstory, rise, the crisis/twist, the turnaround,
+  lessons + numbers, open question for comments. Put a mini-cliffhanger every ~2 minutes
+  to keep retention high. Use real numbers (revenue, market share, crore) with the year.
 
 Facts must be true. If unsure about a fact, leave it out.
 
