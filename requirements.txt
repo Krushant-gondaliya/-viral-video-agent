@@ -5,3 +5,4 @@ instaloader>=4.10
 edge-tts>=6.1
 pillow>=10
 imageio-ffmpeg>=0.5
+numpy>=1.26

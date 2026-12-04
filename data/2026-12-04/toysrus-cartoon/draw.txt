@@ -1,0 +1,108 @@
+# One line per scene in scenes.yaml (same order). Elements separated by ';'. '@N' reuses scene N. Drawn by toon.py
+bg kind=room ; calendar x=.62 y=.55 s=1.1 label=SEPT|2017 ; tree x=.85 s=.8 ; char x=.3 s=1.3 e=worried look=1 shirt=red hat=santa
+bg kind=night ; tree x=.2 s=.9 ; store x=.62 s=.95 ; char x=.38 s=1.25 e=excited p=up look=1 shirt=blue
+bg kind=street ; court x=.68 s=.95 ; store x=.3 s=.55 face=sad ; char x=.48 s=1.1 e=worried look=1 shirt=gray
+bg kind=court ; gavel x=.6 y=.55 s=1.3 ; doc x=.33 y=.5 s=.9 label=BANKRUPT ; char x=.82 s=1.2 e=shocked look=-1 shirt=red
+bg kind=street ; store x=.6 s=1.1 ; char x=.2 s=1.3 e=smile p=point look=1 shirt=red hat=cap
+bg kind=room ; char x=.35 s=1.2 e=excited p=up look=1 shirt=green ; char x=.65 s=1.45 e=worried look=-1 shirt=navy ; bubble x=.33 y=.3 s=.9 label=PLEASE!
+bg kind=store ; cash x=.62 y=.62 s=1.3 n=6 ; crowd x=.7 s=.55 n=4 e=happy p=stand spread=.35 ; char x=.25 s=1.3 e=excited p=point look=1 shirt=red hat=cap
+bg kind=street ; store x=.65 s=.9 face=shocked ; char x=.25 s=1.3 e=worried p=think look=1 shirt=orange
+bg kind=yellow ; box x=.68 y=.62 s=1.2 ; char x=.25 s=1.2 e=angry p=point look=1 shirt=blue ; char x=.45 s=1.1 e=angry p=point look=1 shirt=green
+bg kind=night ; bubble x=.68 y=.38 s=1.1 label=??? ; char x=.4 s=1.4 e=smug p=think look=1 shirt=brown hat=fedora
+bg kind=office ; desk x=.5 s=1.0 ; doc x=.5 y=.62 s=.6 ; char x=.3 s=1.2 e=smug look=1 shirt=black ; char x=.7 s=1.2 e=smug look=-1 shirt=black glasses=1
+bg kind=yellow ; wallet x=.62 y=.58 s=1.3 glow=1 ; char x=.25 s=1.3 e=shocked p=point look=1 shirt=teal
+bg kind=yellow ; text x=.65 y=.5 size=260 label=1948 c=brown ; char x=.3 s=1.3 e=smile p=wave look=1 shirt=gray
+bg kind=sky ; char x=.4 s=1.4 e=smile p=wave look=1 shirt=olive hat=army mustache=1 ; moneybag x=.7 y=.65 s=.7 label=?
+bg kind=room ; char x=.3 s=1.2 e=neutral look=1 shirt=brown ; char x=.6 s=1.3 e=excited p=think look=-1 shirt=olive mustache=1 ; bubble x=.78 y=.28 s=.9 label=$ think=1
+bg kind=sky ; crowd x=.5 s=.75 n=6 e=happy p=up spread=.75
+bg kind=yellow ; crowd x=.5 s=.55 n=8 e=excited p=up spread=.8 shirts=white ; char x=.85 s=1.2 e=shocked p=facepalm look=-1 shirt=olive mustache=1
+bg kind=street ; crib x=.62 s=1.0 label=BABY_FURNITURE ; char x=.25 s=1.3 e=happy p=point look=1 shirt=olive mustache=1
+bg kind=store ; toys x=.62 y=.65 s=.8 ; char x=.3 s=1.25 e=excited p=point look=1 shirt=pink dress=pink hair=long ; char x=.85 s=1.2 e=shocked look=-1 shirt=olive mustache=1
+bg kind=yellow ; bulb x=.5 y=.3 s=1.0 ; char x=.5 s=1.3 e=excited p=up shirt=olive mustache=1
+bg kind=room ; crib x=.6 s=1.1 label=1_SALE ; char x=.25 s=1.25 e=neutral p=point look=1 shirt=navy
+bg kind=room ; toys x=.6 y=.9 s=1.1 ; gift x=.85 s=.8 ; char x=.3 s=1.3 e=excited p=point look=1 shirt=green
+bg kind=room ; doc x=.62 y=.55 s=1.1 label=RECEIPT ; char x=.3 s=1.3 e=worried p=hold look=1 shirt=navy hold=cash
+bg kind=office ; chips x=.6 y=.72 s=1.3 ; char x=.3 s=1.3 e=smug p=give look=1 shirt=olive mustache=1
+bg kind=store ; sign x=.62 s=.9 label=$$$ ; toys x=.85 y=.93 s=.5 ; char x=.3 s=1.25 e=angry look=1 shirt=brown
+bg kind=store ; cart x=.62 s=1.1 full=1 ; store x=.2 s=.55 ; char x=.85 s=1.25 e=excited p=up look=-1 shirt=red
+bg kind=street ; store x=.6 s=1.0 ; char x=.2 s=1.3 e=smug p=point look=1 shirt=olive mustache=1
+bg kind=street ; store x=.25 s=.8 ; crowd x=.68 s=.6 n=6 e=excited p=up spread=.5
+bg kind=yellow ; map x=.58 y=.5 s=1.3 n=16 ; char x=.15 s=1.2 e=excited p=point look=1 shirt=navy
+bg kind=store ; char x=.4 s=1.3 e=happy p=wave look=1 shirt=yellow ; text x=.7 y=.35 size=160 label=LA_LA_LA c=black ; toys x=.7 s=.7
+bg kind=store ; crowd x=.5 s=.7 n=5 e=excited p=up spread=.7 shirts=red_green_blue_orange_purple
+bg kind=sky ; podium x=.5 s=1.1 ; store x=.5 y=.73 s=.45 face=happy ; char x=.85 s=1.1 e=happy p=up look=-1 shirt=black
+bg kind=sky ; store x=.6 s=1.0 face=smug ; char x=.22 s=1.25 e=happy p=point look=1 shirt=red hat=cap
+bg kind=sky ; podium x=.5 s=1.1 ; store x=.7 y=.8 s=.45 face=shocked ; char x=.15 s=1.2 e=shocked look=1 shirt=red hat=cap
+bg kind=night ; bigstore x=.62 s=.8 label=??? ; char x=.2 s=1.3 e=worried p=think look=1 shirt=red hat=cap
+bg kind=street ; bigstore x=.62 s=.95 label=WALMART c=blue ; char x=.18 s=1.25 e=shocked look=1 shirt=red hat=cap
+bg kind=store ; sign x=.6 s=1.0 label=SALE! c=white ; char x=.32 s=1.3 e=smug p=give look=1 shirt=blue hat=cap ; toys x=.85 s=.5
+bg kind=street ; cart x=.55 s=1.2 full=1 ; char x=.25 s=1.3 e=happy p=point look=1 shirt=navy ; stack x=.82 s=.8 n=6
+bg kind=street ; store x=.5 s=.7 face=worried ; bigstore x=.15 s=.45 label=TARGET c=red ; bigstore x=.85 s=.45 label=WALMART c=blue ; char x=.5 y=.98 s=.9 e=worried
+bg kind=street ; store x=.62 s=.9 face=sad ; char x=.2 s=1.2 e=sad look=1 shirt=red hat=cap
+bg kind=office ; computer x=.6 y=.72 s=1.1 label=WWW ; char x=.25 s=1.3 e=shocked p=up look=1 shirt=green
+bg kind=office ; doc x=.5 y=.5 s=.75 label=DEAL ; char x=.25 s=1.3 e=smug p=give look=1 shirt=navy ; char x=.75 s=1.3 e=happy p=give look=-1 shirt=black
+bg kind=office ; key x=.5 y=.48 s=.9 label=ONLINE ; char x=.2 s=1.3 e=happy p=give look=1 shirt=navy ; box x=.78 y=.8 s=.9 face=happy
+bg kind=yellow ; moneybag x=.42 y=.5 s=1.0 label=$50M ; moneybag x=.6 y=.62 s=.8 ; box x=.82 y=.78 s=1.0 face=excited ; char x=.15 s=1.2 e=worried look=1 shirt=navy
+bg kind=yellow ; char x=.5 s=1.5 e=sad p=facepalm shirt=navy
+bg kind=street ; box x=.65 y=.75 s=1.1 face=smug ; crowd x=.4 s=.5 n=3 e=smug p=hold spread=.2 ; char x=.12 s=1.2 e=angry p=point look=1 shirt=navy
+bg kind=court ; court_scene x=.5 s=1.0 label=COURT ; char x=.2 s=1.25 e=angry p=point look=1 shirt=navy ; box x=.78 y=.8 s=.8 face=worried
+bg kind=office ; check x=.6 y=.45 s=1.0 label=$51_MILLION ; box x=.85 y=.85 s=.7 face=sad ; char x=.25 s=1.25 e=happy p=up look=1 shirt=navy
+bg kind=night ; trophy x=.6 y=.5 s=.6 ; cloud x=.5 y=.2 s=.9 ; char x=.5 s=1.3 e=sad p=hold look=1 shirt=navy
+bg kind=office ; chart x=.6 y=.5 s=1.1 ; box x=.25 y=.8 s=.9 face=smug ; char x=.85 s=1.0 e=worried look=-1 shirt=navy
+bg kind=yellow ; hourglass x=.6 y=.5 s=1.1 ; char x=.25 s=1.3 e=sad look=1 shirt=navy
+bg kind=street ; store x=.6 s=.9 face=smug ; char x=.2 s=1.3 e=smile p=point look=1 shirt=red hat=cap
+bg kind=night ; cloud x=.6 y=.25 s=1.1 storm=1 ; store x=.6 s=.8 face=worried ; char x=.2 s=1.2 e=scared look=1 shirt=red hat=cap
+bg kind=street ; text x=.5 y=.3 size=220 label=2005 c=brown ; char x=.3 s=1.3 e=smug look=1 shirt=black glasses=1 ; char x=.5 s=1.35 e=smug shirt=black glasses=1 ; char x=.7 s=1.3 e=smug look=-1 shirt=black glasses=1
+bg kind=street ; check x=.5 y=.4 s=1.0 label=$6.6_BILLION ; char x=.25 s=1.2 e=smug p=up look=1 shirt=black glasses=1 ; char x=.75 s=1.2 e=smug p=up look=-1 shirt=black glasses=1
+bg kind=room ; board x=.6 y=.45 s=1.0 label=LEVERAGED|BUYOUT ; char x=.2 s=1.3 e=smile p=point look=1 shirt=brown glasses=1
+bg kind=street ; house x=.65 s=1.0 label=FOR_SALE ; char x=.25 s=1.3 e=worried p=shrug look=1 shirt=teal
+bg kind=bank ; bank x=.68 s=.85 ; moneybag x=.45 y=.55 s=.8 ; char x=.22 s=1.3 e=happy p=give look=1 shirt=teal
+bg kind=street ; house x=.6 s=1.0 face=worried ; doc x=.82 y=.5 s=.6 label=MORTGAGE ; char x=.2 s=1.2 e=smug look=-1 shirt=teal
+bg kind=street ; store x=.6 s=1.0 face=worried ; doc x=.85 y=.45 s=.6 label=BILL ; char x=.18 s=1.2 e=shocked look=1 shirt=red hat=cap
+bg kind=yellow ; weight x=.62 y=.62 s=1.2 label=$5B ; char x=.25 s=1.3 e=scared p=up look=1 shirt=navy
+bg kind=street ; store x=.35 s=.8 face=sad ; moneybag x=.62 y=.5 s=.7 ; char x=.85 s=1.2 e=smug p=give look=-1 shirt=black glasses=1
+bg kind=room ; fire x=.62 y=.85 s=1.0 ; stack x=.62 y=.88 s=.7 n=4 ; char x=.25 s=1.3 e=scared look=1 shirt=navy
+bg kind=yellow ; calendar x=.6 y=.5 s=1.0 label=EVERY|YEAR ; moneybag x=.85 y=.35 s=.6 label=$400M ; char x=.2 s=1.3 e=shocked p=up look=1 shirt=navy
+bg kind=office ; checklist x=.6 y=.5 s=1.0 label=FIX_STORES|WEBSITE|RAISES ; char x=.2 s=1.3 e=sad look=1 shirt=red hat=cap
+bg kind=store ; store x=.62 s=.9 face=happy ; crowd x=.28 s=.6 n=4 e=happy p=up spread=.3
+bg kind=red ; monster x=.62 y=.5 s=1.1 label=INTEREST ; cash x=.35 y=.72 s=.9 n=5 ; char x=.12 s=1.2 e=scared look=1 shirt=red hat=cap
+bg kind=room ; check x=.42 y=.32 s=.6 label=SALARY ; card x=.75 y=.45 s=.8 c=red ; char x=.3 s=1.3 e=shocked p=up look=1 shirt=teal
+bg kind=store ; store x=.6 s=1.0 face=sad ; char x=.2 s=1.2 e=sad look=1 shirt=red hat=cap
+bg kind=street ; box x=.75 y=.65 s=.9 face=excited ; bigstore x=.25 s=.5 label=WALMART c=blue ; store x=.5 s=.5 face=sad ; char x=.92 s=1.0 e=shocked look=-1
+bg kind=office ; chart x=.6 y=.5 s=1.0 dir=up ; text x=.6 y=.18 size=90 label=IPO? c=black ; char x=.2 s=1.3 e=worried p=point look=1 shirt=black
+bg kind=office ; trash x=.65 s=1.0 label=IPO ; char x=.3 s=1.3 e=angry p=hips look=1 shirt=black glasses=1
+bg kind=night ; cloud x=.6 y=.25 s=1.1 storm=1 ; store x=.6 s=.8 face=scared ; char x=.18 s=1.2 e=worried look=1 shirt=red hat=cap
+bg kind=office ; clock x=.62 y=.42 s=1.1 ; doc x=.82 y=.6 s=.5 label=$5B ; char x=.25 s=1.3 e=scared look=1 shirt=navy
+bg kind=street ; char x=.3 s=1.25 e=worried look=1 shirt=green ; char x=.6 s=1.25 e=shocked look=-1 shirt=purple ; bubble x=.45 y=.28 s=.8 label=TROUBLE?
+bg kind=street ; truck x=.62 s=.9 label=TOYS ; char x=.25 s=1.3 e=angry p=give look=1 shirt=brown hat=cap
+bg kind=room ; calendar x=.6 y=.5 s=1.0 label=DEC|25 ; tree x=.85 s=.7 ; char x=.25 s=1.3 e=worried p=think look=1 shirt=red hat=cap
+bg kind=store ; sign x=.62 s=1.0 label=EMPTY ; char x=.25 s=1.3 e=worried p=point look=1 shirt=red hat=cap
+bg kind=store ; text x=.65 y=.45 size=110 label=NO_TOYS c=red ; char x=.35 s=1.2 e=sad shirt=green
+bg kind=court ; doc x=.62 y=.5 s=1.0 label=CHAPTER_11 ; char x=.25 s=1.3 e=sad p=hold look=1 shirt=red hat=cap
+bg kind=yellow ; hole x=.55 y=.88 s=1.0 ; char x=.55 s=1.1 e=worried p=up shirt=red hat=cap
+bg kind=night ; tree x=.62 s=1.0 ; fire x=.62 y=.95 s=.6 ; char x=.25 s=1.3 e=shocked p=up look=1 shirt=red hat=santa
+bg kind=street ; store x=.6 s=1.0 ; banner x=.6 y=.4 s=1.0 label=STORE_CLOSING ; char x=.18 s=1.2 e=sad look=1 shirt=red hat=cap
+bg kind=street ; crowd x=.5 s=.7 n=6 e=sad p=hold spread=.75 shirts=blue
+bg kind=room ; envelope x=.62 y=.5 s=1.1 label=$0 ; char x=.25 s=1.3 e=sad p=shrug look=1 shirt=blue
+bg kind=street ; sign x=.3 s=.8 label=PAY_US! ; moneybag x=.6 y=.55 s=.8 label=$20M ; char x=.15 s=1.2 e=angry p=up look=1 shirt=blue ; char x=.82 s=1.2 e=worried p=give look=-1 shirt=black
+bg kind=store ; store x=.65 s=.85 face=sad ; char x=.25 s=1.3 e=sad look=1 shirt=navy ; char x=.38 s=.8 e=sad look=1 shirt=red
+bg kind=night ; store x=.6 s=1.1 label=TOYS_{R}_ c=gray ; char x=.2 s=1.2 e=sad look=1 shirt=navy
+bg kind=yellow ; char x=.5 s=1.5 e=shocked p=up shirt=green
+bg kind=night ; store x=.6 s=.9 face=happy ; cloud x=.6 y=.22 s=.6 ; char x=.2 s=1.2 e=shocked look=1 shirt=green
+bg kind=street ; sign x=.6 s=1.0 label=TOYS_{R}_US c=blue ; char x=.3 s=1.3 e=smile p=give look=1 shirt=black tie=gold
+bg kind=store ; bigstore x=.62 s=.85 label=MACYS c=red ; char x=.2 s=1.2 e=happy p=point look=1 shirt=pink dress=pink hair=long
+bg kind=sky ; sign x=.6 s=1.0 label=TOYS_{R}_US c=blue ; char x=.25 s=1.3 e=sad p=shrug look=1 shirt=navy
+bg kind=yellow ; sign x=.6 y=.75 s=.8 label=TOYS_{R}_US c=blue ; hole x=.6 y=.82 s=1.0 ; char x=.2 s=1.2 e=sad look=1 shirt=navy
+bg kind=room ; board x=.62 y=.45 s=1.0 label=3_LESSONS ; char x=.2 s=1.3 e=smile p=point look=1 shirt=brown glasses=1
+bg kind=red ; weight x=.6 y=.5 s=1.0 label=DEBT ; store x=.6 s=.6 face=scared ; char x=.15 s=1.2 e=shocked look=1 shirt=red hat=cap
+@67
+@43
+@51
+@76
+bg kind=yellow ; char x=.5 s=1.6 e=smug p=point look=0 shirt=teal
+bg kind=red ; cards x=.6 y=.9 s=1.3 n=9 ; text x=.6 y=.2 size=120 label=$1_TRILLION+ c=red ; char x=.2 s=1.2 e=scared look=1 shirt=teal
+bg kind=street ; house x=.65 s=1.0 ; doc x=.65 y=.2 s=.4 label=BILL ; char x=.25 s=1.3 e=shocked look=1 shirt=teal
+@68
+bg kind=room ; piggy x=.62 y=.62 s=1.0 ; char x=.3 s=1.35 e=smug p=hips look=1 shirt=teal
+bg kind=room ; toys x=.65 y=.85 s=.9 ; bubble x=.65 y=.3 s=.9 label=COMMENT! ; char x=.3 s=1.3 e=excited p=up look=1 shirt=green
+bg kind=room ; plate x=.62 y=.7 s=1.2 n=15 ; char x=.25 s=1.3 e=shocked p=up look=1 shirt=red

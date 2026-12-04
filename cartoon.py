@@ -10,6 +10,8 @@ A video lives in a folder with scenes.yaml (say / cap / img per scene). Steps:
                                        -> video.mp4 (missing images become yellow placeholders)
 """
 import argparse
+import asyncio
+import math
 import base64
 import json
 import os
@@ -24,6 +26,9 @@ import imageio_ffmpeg
 import requests
 import yaml
 from PIL import Image, ImageDraw, ImageFont
+
+import motion
+import toon
 
 ROOT = Path(__file__).parent
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -97,6 +102,46 @@ def duration(path):
     err = subprocess.run([FF, "-i", str(path)], capture_output=True, text=True).stderr
     m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err)
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
+
+
+def cmd_voice_edge(folder, voice_name, rate):
+    """One Edge TTS request per scene (long requests get cut off), silence trimmed, then joined."""
+    import edge_tts
+    spec, scenes = load(folder)
+    texts = [sc["say"].strip() for sc in scenes]
+    tmp = Path(tempfile.mkdtemp())
+    sem = asyncio.Semaphore(6)
+
+    async def one(i, text):
+        async with sem:
+            for attempt in range(4):
+                try:
+                    await edge_tts.Communicate(text, voice_name, rate=rate).save(str(tmp / f"{i:03d}.mp3"))
+                    return
+                except Exception:
+                    await asyncio.sleep(2 + attempt * 3)
+            raise SystemExit(f"edge-tts failed on scene {i + 1}")
+
+    async def all_():
+        await asyncio.gather(*(one(i, t) for i, t in enumerate(texts)))
+    asyncio.run(all_())
+    trim = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.12")
+    starts, t, wavs = [], 0.0, []
+    for i in range(len(texts)):
+        wav = tmp / f"{i:03d}.wav"
+        subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(tmp / f"{i:03d}.mp3"), "-af", trim,
+                        "-ar", "44100", "-ac", "1", str(wav)], check=True)
+        starts.append(t)
+        t += duration(wav)
+        wavs.append(wav)
+    lst = tmp / "list.txt"
+    lst.write_text("".join(f"file '{w.as_posix()}'\n" for w in wavs), encoding="utf-8")
+    out = folder / "voice.mp3"
+    subprocess.run([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c:a", "libmp3lame", "-b:a", "192k", str(out)], check=True)
+    (folder / "scene_times.json").write_text(json.dumps({"starts": starts, "duration": duration(out)}, indent=1))
+    print(f"saved {out} ({duration(out) / 60:.1f} min) + scene_times.json")
 
 
 def cmd_voice(folder, voice_name, speed):
@@ -174,6 +219,51 @@ def placeholder(n, prompt):
 MOVES = ["in", "right", "out", "left", "in", "up"]
 
 
+def load_draw(folder):
+    p = folder / "draw.txt"
+    if not p.exists():
+        return None
+    lines = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    out = []
+    for l in lines:
+        out.append(l if l.startswith("@") else [e.strip() for e in l.split(";") if e.strip()])
+    return [out[int(x[1:]) - 1] if isinstance(x, str) else x for x in out]
+
+
+def build_drawn(specs):
+    els = []
+    for k, sp in enumerate(specs):
+        im, pos, is_char = toon.render_element(sp)
+        if im is None:
+            continue
+        blink = toon.render_element(sp, blink=True)[0] if is_char else None
+        els.append({"im": im, "blink": blink, "pos": pos, "char": is_char, "k": k})
+    return els
+
+
+def compose_drawn(els, t, s0):
+    frame = Image.new("RGB", (W, H), YELLOW)
+    for e in els:
+        appear = s0 + 0.09 * e["k"]
+        if t < appear:
+            continue
+        a = min(1.0, (t - appear) / 0.28)
+        im = e["im"]
+        x, y = e["pos"]
+        if e["char"]:
+            y += 5 * math.sin(2 * math.pi * (t * 0.9 + e["k"] * 0.3))
+            if e["blink"] is not None and (t * 0.35 + e["k"] * 0.37) % 1 < 0.045:
+                im = e["blink"]
+        if a < 1:
+            sc = 0.55 + 0.45 * a + 0.16 * math.sin(math.pi * a)
+            nw, nh = max(1, int(im.width * sc)), max(1, int(im.height * sc))
+            im2 = im.resize((nw, nh), Image.BILINEAR)
+            frame.paste(im2, (int(x + (im.width - nw) / 2), int(y + im.height - nh)), im2)
+        else:
+            frame.paste(im, (int(x), int(y)), im)
+    return frame
+
+
 def cover(img, scale):
     tw, th = int(W * scale), int(H * scale)
     r = max(tw / img.width, th / img.height)
@@ -198,6 +288,30 @@ def caption_img(text):
     return im
 
 
+def image_frame(big, t, s0, p, move):
+    bw, bh = big.size
+    if move == "in":
+        z = 1.12 - 0.10 * p
+    elif move == "out":
+        z = 1.02 + 0.10 * p
+    else:
+        z = 1.06
+    z -= 0.03 * (1 - ease_io((t - s0) / 0.18))  # quick "pop" when a scene starts
+    z = min(z, 1.119)
+    cw, ch = W * z, H * z
+    cx, cy = bw / 2, bh / 2
+    span_x, span_y = (bw - cw) / 2, (bh - ch) / 2
+    if move == "right":
+        cx += span_x * (2 * p - 1)
+    elif move == "left":
+        cx -= span_x * (2 * p - 1)
+    elif move == "up":
+        cy -= span_y * (2 * p - 1)
+    cx = min(max(cx, cw / 2), bw - cw / 2)
+    cy = min(max(cy, ch / 2), bh - ch / 2)
+    return big.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+
+
 def cmd_render(folder, preview, music):
     spec, scenes = load(folder)
     times = json.loads((folder / "scene_times.json").read_text())
@@ -215,47 +329,37 @@ def cmd_render(folder, preview, music):
            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-t", f"{limit:.2f}", "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    missing, cur, big, cap, cache = set(), -1, None, None, {}
+    drawn = load_draw(folder)
+    missing, cur, big, cap, cache, els = set(), -1, None, None, {}, None
     for f in range(int(limit * FPS)):
         t = f / FPS
         i = max(k for k in range(len(scenes)) if starts[k] <= t)  # 0-based current scene
         if i != cur:
             cur = i
             n = image_index(scenes, i + 1)
-            if n not in cache:
-                p = find_image(folder, n)
+            p_img = find_image(folder, n)
+            els = None
+            if p_img is None and drawn:
+                els = build_drawn(drawn[i])
+            elif n not in cache:
+                p = p_img
                 if p is None:
                     missing.add(n)
                 src = Image.open(p).convert("RGB") if p else placeholder(n, scenes[n - 1]["img"])
                 cache = {n: cover(src, 1.12)}  # keep only the current image in memory
-            big = cache[n]
+            big = cache.get(n) if els is None else None
             cap = caption_img(scenes[i]["cap"]) if scenes[i].get("cap") else None
             s0 = starts[i]
             s1 = starts[i + 1] if i + 1 < len(starts) else total
             move = MOVES[i % len(MOVES)]
         p = ease_io((t - s0) / max(0.5, s1 - s0))
-        bw, bh = big.size
-        if move == "in":
-            z = 1.12 - 0.10 * p
-        elif move == "out":
-            z = 1.02 + 0.10 * p
+        if els is not None:
+            fr = compose_drawn(els, t, s0)
+            z = 1.1 + 0.035 * p
+            cw, ch = W / z, H / z
+            frame = fr.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, 0.55 * H - 0.55 * ch, (W + cw) / 2, 0.55 * H + 0.45 * ch))
         else:
-            z = 1.06
-        z -= 0.03 * (1 - ease_io((t - s0) / 0.18))  # quick "pop" (zoomed in, settling) when a scene starts
-        z = min(z, 1.119)
-        cw, ch = W * z, H * z
-        cx, cy = bw / 2, bh / 2
-        span_x, span_y = (bw - cw) / 2, (bh - ch) / 2
-        if move == "right":
-            cx += span_x * (2 * p - 1)
-        elif move == "left":
-            cx -= span_x * (2 * p - 1)
-        elif move == "up":
-            cy -= span_y * (2 * p - 1)
-        cx = min(max(cx, cw / 2), bw - cw / 2)
-        cy = min(max(cy, ch / 2), bh - ch / 2)
-        box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
-        frame = big.resize((W, H), Image.BILINEAR, box=box)
+            frame = image_frame(big, t, s0, p, move)
         if cap is not None:
             a = ease_io((t - s0 - 0.05) / 0.2)
             if a > 0:
@@ -276,7 +380,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["prompts", "voice", "render"])
     ap.add_argument("folder")
-    ap.add_argument("--voice", default="Brian", help="ElevenLabs voice name or id")
+    ap.add_argument("--engine", default="edge", choices=["edge", "eleven"])
+    ap.add_argument("--voice", help="voice name (edge default en-US-AndrewMultilingualNeural, eleven default Brian)")
+    ap.add_argument("--rate", default="+12%", help="edge speaking rate")
     ap.add_argument("--speed", type=float, default=1.05)
     ap.add_argument("--preview", type=float, default=0)
     ap.add_argument("--music")
@@ -285,7 +391,17 @@ def main():
     if a.cmd == "prompts":
         cmd_prompts(folder)
     elif a.cmd == "voice":
-        cmd_voice(folder, a.voice, a.speed)
+        if a.engine == "edge":
+            _, scenes = load(folder)
+            total = motion.voice_edge(folder, [sc["say"].strip() for sc in scenes],
+                                      a.voice or "en-US-AndrewMultilingualNeural", a.rate, FF, duration)
+            print(f"saved {folder / 'voice.mp3'} ({total / 60:.1f} min) + timing.json")
+        else:
+            cmd_voice(folder, a.voice or "Brian", a.speed)
+    elif (folder / "draw.txt").exists():
+        _, scenes = load(folder)
+        out = motion.render(folder, scenes, load_draw(folder), FF, a.preview or None)
+        print(f"saved {out}")
     else:
         cmd_render(folder, a.preview, a.music)
 
