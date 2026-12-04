@@ -1,0 +1,37 @@
+title: "The Rise and Fall of Toys R Us"
+intro_title: "Bankrupt Before Christmas"
+intro_label: "2017"
+short_title: "Toys R Us"
+thumb: {big: "$400M\nA YEAR", small: "KILLED BY DEBT", label: "$"}
+highlight: [bankruptcy, bankrupt, debt, interest, amazon, walmart, target, backwards, giraffe, chapter, lazarus, geoffrey, leveraged, buyout, cash]
+chapters:
+  - {at: "Let's go back to the beginning", title: "A Soldier's Idea", label: "1948"}
+  - {at: "Better than he ever imagined", title: "The Toy Kingdom", label: "1980s"}
+  - {at: "It's Walmart.", title: "The Giant Next Door", label: "1998"}
+  - {at: "In the year 2000, Toys", title: "The Amazon Deal", label: "2000"}
+  - {at: "What it couldn't survive was what happened next", title: "The $5 Billion Trap", label: "2005"}
+  - {at: "And then came the moment where everything fell apart", title: "The Collapse", label: "2017"}
+  - {at: "But this story has one more twist", title: "The Comeback", label: "2022"}
+  - {at: "So what can we learn from this", title: "3 Money Lessons", label: "$"}
+stats:
+  - {at: "September 2017.", big: "SEPT 2017", sub: "BANKRUPT BEFORE CHRISTMAS"}
+  - {at: "It's 1948.", big: "1948", sub: "WASHINGTON, D.C."}
+  - {at: "But in 1998", big: "1998", sub: "TOYS R US LOSES #1"}
+  - {at: "fifty million dollars a year", big: "$50M", sub: "PER YEAR, PAID TO AMAZON"}
+  - {at: "fifty-one million dollars", big: "$51M", sub: "AMAZON SETTLEMENT"}
+  - {at: "six point six billion", big: "$6.6B", sub: "LEVERAGED BUYOUT · 2005"}
+  - {at: "roughly five billion dollars", big: "$5B", sub: "DEBT ON THE COMPANY"}
+  - {at: "The interest alone came to", big: "$400M", sub: "INTEREST, EVERY YEAR"}
+  - {at: "in 2013, the plan was dropped", big: "2013", sub: "IPO CANCELLED"}
+  - {at: "By 2017, Toys", big: "$5B", sub: "STILL OWED IN 2017"}
+  - {at: "filed for Chapter 11", big: "CHAPTER 11", sub: "SEPTEMBER 2017"}
+  - {at: "in March 2018", big: "MARCH 2018", sub: "ALL U.S. STORES CLOSING"}
+  - {at: "More than seven hundred stores", big: "700+", sub: "STORES"}
+  - {at: "Around thirty thousand workers", big: "~30,000", sub: "JOBS LOST"}
+  - {at: "twenty million dollar fund", big: "$20M", sub: "FUND FOR WORKERS"}
+  - {at: "In 2021, a brand company", big: "2021", sub: "NEW OWNER OF THE BRAND"}
+  - {at: "And in 2022, Toys", big: "2022", sub: "BACK, INSIDE MACY'S"}
+  - {at: "Lesson one.", big: "LESSON 1", sub: "DEBT DOESN'T CARE HOW GOOD YOU ARE"}
+  - {at: "Lesson two.", big: "LESSON 2", sub: "NEVER OUTSOURCE YOUR FUTURE"}
+  - {at: "Lesson three.", big: "LESSON 3", sub: "TROUBLE SPREADS THROUGH CONFIDENCE"}
+  - {at: "well over a trillion dollars", big: "$1 TRILLION+", sub: "U.S. CREDIT CARD DEBT"}

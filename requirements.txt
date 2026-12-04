@@ -3,3 +3,5 @@ pyyaml>=6.0
 youtube-transcript-api>=1.0
 instaloader>=4.10
 edge-tts>=6.1
+pillow>=10
+imageio-ffmpeg>=0.5
