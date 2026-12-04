@@ -1,0 +1,111 @@
+# Toys R Us, cartoon explainer version (EverythingProfessor-style)
+# say = narration, cap = big hand-lettered caption (optional), img = image prompt or "@N" to reuse scene N's image
+title: "Toys R Us Didn't Die Because of Amazon"
+scenes:
+  - {say: "September 2017.", cap: "SEPTEMBER 2017", img: "A big wall calendar page showing SEPTEMBER 2017, with a small Christmas tree doodle in the corner"}
+  - {say: "Christmas is right around the corner. The biggest shopping season of the year.", img: "A cozy snowy street at night with Christmas lights, a happy kid pressing their face against a toy store window full of toys"}
+  - {say: "And America's most famous toy store walks into a courtroom in Virginia,", img: "A sad toy store building with little cartoon legs walking up the steps of a courthouse"}
+  - {say: "and files for bankruptcy.", cap: "BANKRUPT", img: "A judge's wooden gavel slamming down, a sheet of paper flying up with a big red BANKRUPT stamp"}
+  - {say: "Toys R Us. The store with the backwards R.", img: "Exterior of a big colorful toy store with a sign reading TOYS R US where the letter R is printed backwards, cars in the parking lot, blue sky"}
+  - {say: "The place every kid in America begged their parents to go to.", img: "A kid on their knees begging a tired parent, hands clasped together, huge sparkly eyes"}
+  - {say: "Here's the weird part. People were still shopping there. Its stores were still bringing in billions of dollars a year.", cap: "STILL MAKING BILLIONS", img: "A cash register overflowing with dollar bills, shoppers in the background pushing carts full of toys"}
+  - {say: "So how does a store that millions of people still love just... disappear?", img: "A toy store building dissolving into dust particles, a confused character scratching their head"}
+  - {say: "Most people will tell you Amazon killed it.", cap: "AMAZON?", img: "A group of characters pointing accusingly at a cardboard delivery box with a smile-shaped arrow on it"}
+  - {say: "Nope. Not really. The real killer was a number.", cap: "THE REAL KILLER", img: "A detective character with a trench coat and magnifying glass staring at a giant question mark"}
+  - {say: "A number written down twelve years earlier, in a deal most customers never even heard about.", img: "A dim boardroom, three men in dark suits signing a very long contract at a big table"}
+  - {say: "And plot twist. That same number is probably sitting in your wallet right now.", cap: "IN YOUR WALLET", img: "Close-up of an open wallet full of credit cards, one card glowing an ominous red"}
+  - {say: "Let's rewind.", cap: "1948", img: "A giant rewind button symbol with speed lines, an old film reel spinning"}
+  - {say: "It's 1948. A twenty-five year old guy named Charles Lazarus just got back from World War Two.", img: "A young man with a tiny mustache in a 1940s army uniform carrying a duffel bag, stepping off a train, slightly sepia colors"}
+  - {say: "His dad repaired bicycles. Charles had bigger plans.", img: "A small bicycle repair shop, an older man fixing a bike wheel, the young mustached man next to him with a thought bubble showing a dollar sign"}
+  - {say: "Here's what he noticed. Millions of soldiers were coming home, getting married, and,", img: "Many happy couples in wedding clothes walking out of a church, confetti in the air"}
+  - {say: "making a LOT of babies.", cap: "BABY BOOM", img: "A huge pile of babies in diapers crawling everywhere, a stork flying overhead carrying even more babies"}
+  - {say: "So Charles opens a little store in Washington, D.C. selling baby furniture. Cribs. Strollers. High chairs.", img: "A small 1940s storefront with a sign reading BABY FURNITURE, a crib, a stroller and a high chair in the window"}
+  - {say: "But parents kept coming back and asking for one thing. Toys.", cap: "TOYS!", img: "Parents crowding a shop counter all pointing at one small toy on a shelf, the mustached shop owner behind the counter looking surprised"}
+  - {say: "And that's when the lightbulb goes off.", img: "The young mustached man with a giant glowing lightbulb above his head, excited face"}
+  - {say: "You buy a crib once.", cap: "1 SALE", img: "A single baby crib with a price tag, a big number 1 above it"}
+  - {say: "But toys? Kids break them, lose them, outgrow them, and want new ones every birthday and every Christmas.", cap: "FOREVER", img: "A kid sitting among broken toys, pointing at a shiny new toy, a birthday cake on one side and a Christmas tree on the other"}
+  - {say: "Toys are basically a subscription parents never signed up for.", img: "A tired parent holding a receipt so long it rolls across the floor, a pile of toys behind them"}
+  - {say: "So Charles goes all in.", img: "The mustached man pushing a giant stack of poker chips into the middle of a table, determined face"}
+  - {say: "Back then, toys were sold in tiny shops and department stores. A few shelves. High prices.", img: "A tiny cramped old toy shop with three dusty shelves and a grumpy shopkeeper, price tags with big numbers"}
+  - {say: "Charles builds the opposite. A gigantic store, stacked floor to ceiling with toys, like a supermarket. With shopping carts.", cap: "SUPERMARKET OF TOYS", img: "A huge warehouse store interior with towering shelves full of colorful toys, kids pushing shopping carts with amazed faces"}
+  - {say: "He calls it Toys R Us, and he flips the R backwards, so it looks like a kid wrote it.", img: "The mustached man on a ladder painting a big store sign, painting the letter R backwards, winking"}
+  - {say: "And it works. Like, really works.", img: "A line of excited families stretching around the block outside a big toy store"}
+  - {say: "Through the seventies and eighties, stores pop up all over the country.", img: "A map of the United States with dozens of little toy store icons popping up everywhere"}
+  - {say: "There's a friendly giraffe mascot, and a jingle that got stuck in the head of an entire generation.", img: "A friendly cartoon giraffe waving next to a kid, musical notes floating around them"}
+  - {say: "I don't wanna grow up, I'm a Toys R Us kid.", img: "Kids dancing in a toy aisle wearing party hats, musical notes everywhere"}
+  - {say: "By the late eighties, it's the biggest toy seller in America. Toy companies design their products around what it wants.", cap: "#1 IN AMERICA", img: "A toy store building with a face standing on a winner's podium wearing a gold number 1 medal, men in suits bowing to it"}
+  - {say: "Unstoppable, right?", img: "A toy store building with a face flexing big cartoon muscles and wearing sunglasses"}
+  - {say: "Well. In 1998, it loses the number one spot.", cap: "1998", img: "The toy store building with a face being knocked off the top of a podium, falling, shocked expression"}
+  - {say: "And the company that beats it doesn't even specialize in toys.", img: "A giant shadowy silhouette of a huge store looming behind the podium, a big question mark"}
+  - {say: "It's Walmart.", cap: "WALMART", img: "A massive big-box supermarket building with a long blue sign, towering over a much smaller toy store"}
+  - {say: "See, Walmart doesn't need to make money on toys. It can sell a hot toy at cost, or even at a loss,", cap: "SOLD AT A LOSS", img: "A smiling store clerk handing over a popular toy, its price tag crossed out and replaced with a much lower price, red down arrow"}
+  - {say: "just to get you in the door. Where you also buy groceries, clothes, and a forty pack of paper towels.", img: "A parent leaving a store with a cart overflowing with groceries, clothes and a giant pack of paper towels, one tiny toy on top"}
+  - {say: "Target starts doing the same thing. Suddenly, the supermarket of toys isn't the cheapest place to buy toys anymore.", img: "A nervous sweating toy store building with a face, squeezed between two bigger grinning store buildings"}
+  - {say: "It's just the biggest.", img: "A big toy store building looking sad and alone in a huge empty parking lot"}
+  - {say: "And then a second problem shows up. The internet.", cap: "THE INTERNET", img: "An old year-2000 desktop computer with a chunky monitor glowing, lightning bolts around it"}
+  - {say: "In the year 2000, Toys R Us makes a deal that sounds smart on paper.", cap: "2000", img: "Two businessmen shaking hands over a desk with a contract between them, a beam of light shining down"}
+  - {say: "Instead of building its own website, it signs a ten year deal with a young company called Amazon.", img: "A toy store executive handing a big golden key labeled ONLINE to a small smiling cardboard box character"}
+  - {say: "Toys R Us pays Amazon fifty million dollars a year, plus a cut of sales, to be the only toy seller on Amazon's site.", cap: "$50 MILLION A YEAR", img: "Big money bags with dollar signs riding a conveyor belt into a giant cardboard box"}
+  - {say: "Read that again. They paid Amazon. To handle their future.", cap: "THEY PAID AMAZON", img: "A character doing a hard facepalm, shaking their head"}
+  - {say: "It goes wrong fast. Toys R Us says Amazon starts letting other toy sellers onto the site anyway.", img: "Lots of small sellers carrying toys sneaking through a back door into a giant box-shaped building, an angry toy store executive watching"}
+  - {say: "So in 2004, Toys R Us sues. In 2006, a judge says it can walk away.", cap: "LAWSUIT", img: "A courtroom, a lawyer pointing at a cardboard box character in the defendant's chair, the judge raising an eyebrow"}
+  - {say: "Years later, Amazon pays fifty one million dollars to settle.", cap: "$51 MILLION", img: "A big check being handed over reluctantly, the amount written as 51,000,000 dollars"}
+  - {say: "So Toys R Us wins. Kind of.", img: "A toy store executive holding a tiny trophy while standing in the rain"}
+  - {say: "Because while it was busy fighting in court, Amazon was busy learning exactly how Americans shop for toys online.", img: "A cardboard box character in a lab coat and glasses studying charts and graphs about toys and shopping"}
+  - {say: "Those were years Toys R Us never got back.", img: "An hourglass with the sand almost run out, a toy store in the background"}
+  - {say: "But honestly? A big company can survive Walmart. It can survive Amazon.", img: "A toy store building with a face and a bandage on its head, still standing, giving a thumbs up"}
+  - {say: "What it can't survive is what happened next.", cap: "BUT THEN...", img: "Dark storm clouds and lightning gathering above a toy store"}
+  - {say: "2005. Three investment firms show up.", cap: "2005", img: "Three men in dark suits and sunglasses walking toward the camera in slow motion, holding briefcases"}
+  - {say: "Bain Capital, KKR, and a real estate company called Vornado. Together, they buy Toys R Us for about six point six billion dollars.", cap: "$6.6 BILLION", img: "Three men in suits holding a giant novelty check for 6.6 billion dollars in front of a toy store with a SOLD sign"}
+  - {say: "This is called a leveraged buyout. And it's simpler than it sounds.", cap: "LEVERAGED BUYOUT", img: "A professor character with a pointer standing next to a chalkboard that says LEVERAGED BUYOUT"}
+  - {say: "Imagine you want to buy a house. But you don't want to use your own money.", img: "A character looking at a nice suburban house with a FOR SALE sign, their empty pockets turned inside out"}
+  - {say: "So you borrow most of it.", img: "A character happily receiving a big bag of money from a bank teller"}
+  - {say: "Here's the trick. The loan doesn't go in your name. It goes on the house. The house has to pay its own mortgage.", cap: "THE HOUSE PAYS", img: "A house with a worried face holding a mortgage bill, while a character walks away whistling"}
+  - {say: "That's exactly what happened to Toys R Us.", img: "A toy store building with a worried face holding a giant bill"}
+  - {say: "About five billion dollars of debt ends up on the company's own books.", cap: "$5 BILLION DEBT", img: "A giant heavy anchor labeled 5 BILLION chained to a toy store, pulling it into the ground"}
+  - {say: "The toy store now had to pay back the money that was used to buy it.", img: "A toy store with a face handing money up a ladder to three men in suits at the top"}
+  - {say: "And the interest alone? About four hundred million dollars.", cap: "$400 MILLION", img: "A pile of money burning in a fireplace, a character staring at it in horror"}
+  - {say: "Every. Single. Year.", cap: "EVERY. SINGLE. YEAR.", img: "Calendar pages flying off one by one, each with a money bag flying away with it"}
+  - {say: "Before fixing a single store. Before building a better website. Before giving anyone a raise.", img: "A checklist with FIX STORES, WEBSITE and RAISES all crossed out in red"}
+  - {say: "And this is the crazy part. Toys R Us didn't die because nobody shopped there.", img: "A busy toy store full of happy shoppers and kids"}
+  - {say: "The stores were still making money. The interest just ate almost all of it.", cap: "INTEREST ATE IT", img: "A big round monster labeled INTEREST with a huge mouth gobbling stacks of cash coming out of a cash register"}
+  - {say: "It's like making a great salary, and spending your whole paycheck on credit card payments.", img: "A character holding up a paycheck that gets snatched away by several hands, each holding a credit card"}
+  - {say: "So the stores get tired. Old carpets. Messy shelves. Not enough staff.", img: "A run-down toy store interior with worn carpet, messy shelves and one exhausted employee"}
+  - {say: "The website falls behind. Meanwhile Amazon gets faster, Walmart gets cheaper, and Target gets prettier.", img: "A cartoon race: a cardboard box race car zooming ahead, two store-shaped race cars close behind, a toy store race car broken down with smoke"}
+  - {say: "In 2010, the owners try to sell shares to the public, to raise money and pay down debt.", cap: "2010", img: "A stock exchange board, nervous men in suits ringing a big bell"}
+  - {say: "Wall Street says no thanks. And in 2013, the plan is dropped.", cap: "2013", img: "Stock traders turning their backs with arms crossed, a paper labeled IPO crumpled in a trash can"}
+  - {say: "Then comes 2017.", cap: "2017", img: "Storm clouds over a toy store, ominous red sky"}
+  - {say: "The company still owes about five billion dollars, and a big chunk of it is due soon.", img: "A sweating toy store building with a face, staring at a giant clock with a bill stuck to it"}
+  - {say: "Rumors start spreading. Toys R Us might be in trouble.", img: "Characters whispering to each other in a chain, speech bubbles with worried faces"}
+  - {say: "And toy makers get nervous. Some start asking to be paid in cash before they'll ship anything.", cap: "CASH FIRST", img: "A delivery truck driver holding out a hand for cash, refusing to unload boxes of toys"}
+  - {say: "Now think about what that means right before Christmas.", img: "A Christmas countdown calendar next to empty toy shelves"}
+  - {say: "Christmas is when toy stores make most of their money. To fill the shelves, they need to buy huge amounts of toys, usually on credit.", img: "A half-empty warehouse, a manager pointing at the empty space with a worried face"}
+  - {say: "No credit, no toys. No toys, no Christmas sales.", img: "A sad kid in front of a completely empty toy shelf, a single tumbleweed rolling by"}
+  - {say: "So in September 2017, Toys R Us files for Chapter 11 bankruptcy.", cap: "CHAPTER 11", img: "A toy store with a face signing papers at a courtroom desk, a judge nodding"}
+  - {say: "The plan was to survive, cut the debt, and keep going.", img: "A toy store with a face trying to climb out of a deep hole using a rope that is too short"}
+  - {say: "But that holiday season was a disaster.", img: "A Christmas tree falling over in a cartoon puff of smoke"}
+  - {say: "And in March 2018, the news nobody wanted to hear. Every Toys R Us store in America would close.", cap: "MARCH 2018", img: "STORE CLOSING and EVERYTHING MUST GO banners hanging on the front of a big toy store"}
+  - {say: "More than seven hundred stores. Around thirty thousand people lost their jobs.", cap: "~30,000 JOBS", img: "A long line of sad employees in store vests walking out carrying boxes of their belongings"}
+  - {say: "Many of them, at first, without any severance pay.", img: "An employee opening an empty envelope, a single moth flying out"}
+  - {say: "Workers protested, and later, some of the investors put twenty million dollars into a fund for them.", cap: "$20 MILLION FUND", img: "Workers holding protest signs, a man in a suit reluctantly handing them a bag of money"}
+  - {say: "In the final days, parents brought their kids to see the store they grew up with, one last time.", img: "A parent holding a child's hand walking through an almost empty toy aisle, warm nostalgic light"}
+  - {say: "Sixty years of American childhood. Gone.", img: "A big toy store sign at night with its lights turning off one letter at a time"}
+  - {say: "But wait. There's one more twist.", cap: "PLOT TWIST", img: "A character spitting out a drink in surprise"}
+  - {say: "Stores can die. Brands don't always die with them.", img: "A ghostly see-through store sign floating up out of an empty building"}
+  - {say: "In 2021, a brand company called WHP Global takes control of the name.", cap: "2021", img: "A businessperson carefully lifting a store sign out of a pile of rubble and dusting it off"}
+  - {say: "And in 2022, Toys R Us shops start showing up again. Inside Macy's department stores.", cap: "2022", img: "A small bright toy shop inside a big department store, families shopping, a friendly giraffe statue"}
+  - {say: "So the name came back. But not the stores. Not the jobs. Not the giant warehouses full of toys.", img: "A store name sign standing alone on a small pedestal in an empty field"}
+  - {say: "The brand was worth saving. The business underneath it got crushed.", img: "A shiny store sign sitting on top of a completely flattened building"}
+  - {say: "So what's the lesson?", cap: "THE LESSONS", img: "A professor character pointing at a chalkboard with a big number 3"}
+  - {say: "One. Debt doesn't care how good you are.", cap: "1. DEBT DOESN'T CARE", img: "A great toy store with gold stars on it being squashed by a giant weight labeled DEBT"}
+  - {say: "Great brand, loyal customers, stores that made money. None of it mattered once the interest took everything.", img: "@67"}
+  - {say: "Two. Never outsource your future.", cap: "2. DON'T OUTSOURCE YOUR FUTURE", img: "@43"}
+  - {say: "Toys R Us saved money in the short run, and lost the most important skill of the next twenty years.", img: "@51"}
+  - {say: "Three. Trouble spreads through confidence. The moment suppliers thought it might fail, they demanded cash, and that helped make it fail.", cap: "3. CONFIDENCE IS EVERYTHING", img: "@76"}
+  - {say: "And here's the part about you.", cap: "NOW, YOU", img: "A character pointing straight at the viewer"}
+  - {say: "Americans owe well over a trillion dollars on credit cards. And a lot of those cards charge more than twenty percent interest a year.", cap: "$1 TRILLION+", img: "A mountain of credit cards reaching the clouds, tiny people standing at the bottom looking up"}
+  - {say: "You can have a good job, a nice car, a full fridge, and still be one surprise bill away from trouble.", img: "A character standing proudly in front of a nice house and car, a tiny bill falling from the sky, a crack spreading across the house"}
+  - {say: "Because a big part of every paycheck is already promised to someone else.", img: "@68"}
+  - {say: "Toys R Us didn't fail because it stopped making money. It failed because it stopped keeping it.", cap: "KEEP IT", img: "A character hugging a piggy bank protectively with a determined face"}
+  - {say: "So tell me. What was the last thing you bought at Toys R Us? Drop it in the comments.", img: "A character proudly holding up a toy, comment speech bubbles floating around them"}
+  - {say: "And subscribe, because next time we're looking at a restaurant that went broke offering all the shrimp you can eat.", cap: "SUBSCRIBE", img: "A character at a restaurant table with a mountain of shrimp on a plate, eyes wide"}

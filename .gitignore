@@ -3,3 +3,4 @@ __pycache__/
 *.session
 *.mp4
 still_*.png
+data/**/images/
