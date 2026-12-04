@@ -1,0 +1,31 @@
+# ============================================================
+#  Viral Video Agent - config
+#  Aa file ma tamara competitors ane channel ni details bharo.
+# ============================================================
+
+channel:
+  niche: "faceless facts and stories"
+  language: "hindi"            # script ni bhasha (hindi / gujarati / english ...)
+  audience: "India, 18-35"
+  format: "shorts"             # shorts (under 60s) or longform (5-10 min)
+
+# ---- YouTube competitors: @handle athva channel ID (UC...) ----
+youtube_competitors:
+  - "@REPLACE_WITH_COMPETITOR_1"
+  - "@REPLACE_WITH_COMPETITOR_2"
+
+# ---- Instagram competitors: username (without @) ----
+# Note: Instagram login vagar data aapvanu ghanivaar block kare chhe.
+# Aa part best-effort chhe; fail thay to pan baki tool chale.
+instagram_competitors:
+  - "REPLACE_WITH_INSTAGRAM_USERNAME"
+
+analysis:
+  lookback_days: 14          # chhella ketla divas na videos jovana
+  top_n_transcripts: 5       # top ketla videos na transcript levana
+  outlier_threshold: 2.0     # channel median karta 2x views = viral outlier
+
+voice:
+  # Free Microsoft Edge voices. List jova: edge-tts --list-voices
+  name: "hi-IN-MadhurNeural"   # male Hindi. Female: hi-IN-SwaraNeural
+  rate: "+8%"
