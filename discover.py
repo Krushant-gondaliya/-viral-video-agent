@@ -53,12 +53,16 @@ def main():
     channels = []
     for batch in chunks(list(by_ch), 50):
         for c in yt_get("channels", key, part="snippet,statistics", id=",".join(batch))["items"]:
+            # regionCode filters the audience, not the creator: keep only channels from the target country
+            if cfg.get("only_country_channels", True) and c["snippet"].get("country") != cfg.get("region", "IN"):
+                continue
             vids = sorted(by_ch[c["id"]], key=lambda x: x["views"], reverse=True)
             st = c["statistics"]
             channels.append({
                 "channel_id": c["id"],
                 "channel": c["snippet"]["title"],
                 "handle": c["snippet"].get("customUrl", ""),
+                "country": c["snippet"].get("country"),
                 "subscribers": int(st.get("subscriberCount", 0)),
                 "total_videos": int(st.get("videoCount", 0)),
                 "hits": len(vids),

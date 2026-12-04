@@ -17,6 +17,14 @@ import yaml
 ROOT = Path(__file__).parent
 API = "https://www.googleapis.com/youtube/v3"
 
+# Load KEY=value lines from .env (gitignored) so the API key need not be set in every shell.
+_env = ROOT / ".env"
+if _env.exists():
+    for _line in _env.read_text(encoding="utf-8").splitlines():
+        if "=" in _line and not _line.lstrip().startswith("#"):
+            _k, _v = _line.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"'))
+
 
 def load_config():
     with open(ROOT / "config.yaml", encoding="utf-8") as f:

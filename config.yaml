@@ -4,47 +4,51 @@
 # ============================================================
 
 channel:
-  niche: "Hindi business case studies of Indian brands + personal finance (high RPM)"
-  language: "hindi"            # script ni bhasha (hindi / gujarati / english ...)
-  audience: "India, 18-40"
-  format: "longform"           # shorts (under 60s) or longform (12-18 min). High RPM = longform.
+  niche: "US business stories (rise and fall of American brands) + personal finance (high RPM)"
+  language: "english"          # script ni bhasha
+  audience: "United States, 25-54"
+  format: "both"               # longform (10-18 min) + Shorts cut from it
 
 # ---- YouTube competitors: @handle athva channel ID (UC...) ----
-# discover.py (Dec 2026) thi pasand karela: nana faceless channels je millions views lave chhe
+# discover.py (US, Dec 2026) thi pasand karela
 youtube_competitors:
-  - "@finxplain07"            # KTM/Bajaj case studies, 10k subs, 3.6M views
-  - "@docu-pulse"             # Royal Enfield story, 11k subs, 4.4M views
-  - "@truthfinance0.1"        # TVS family war, 3.8M views
-  - "@hinexpofficial"         # Toyota Qualis story, 4.7M views
-  - "@bizleak"                # small-business economics (thali, auto rickshaw)
-  - "@aniexplainerhindi-1"    # Hero Honda / TVS split
-  - "@hiddenopsindia1"        # 2D animated business stories
-  - "@growthniti_1"           # Haldiram, Birla
-  - "@charchitpathakfinance"  # Fevicol, Punch vs Maruti
-  - "@povmoney-us"            # Kush Finance: housewife money tips
-  - "@rahuljainhindi"         # investing / gold
+  # business stories (longform)
+  - "@the-backstory-01"        # 19k subs, 897k views: Trump products story
+  - "@companyman114"           # Decline of Big Boy, 1.8M subs
+  - "@michael-girdley"         # Rise and fall of Wingstop, 402k
+  - "@wallstreetmillennial"    # Rise and fall of Volvo/Polestar
+  - "@finaius"                 # HSBC full documentary
+  - "@tierline"                # 1.5k subs, 94k: biggest retailers rise/fall
+  - "@streetsoftime123"        # 174 subs, 72k: Nautilus rise/fall
+  - "@oldmoneydocumentaries"   # Saks Fifth Avenue
+  # business Shorts
+  - "@kachigottips"            # 3.8k subs, 219k Short: chocolate empire
+  - "@identifytruth"           # 2.3k subs, 228k Short: Buffett on Trump
+  # personal finance
+  - "@humphrey"                # Humphrey Yang
+  - "@moneyguyshow"            # The Money Guy Show
+  - "@calltoleap"              # Steve, ETFs
+  - "@retirearly500k59"        # retirement
 
 # ---- Instagram competitors: username (without @) ----
-# Note: Instagram login vagar data aapvanu ghanivaar block kare chhe.
-# Aa part best-effort chhe; fail thay to pan baki tool chale.
 instagram_competitors: []
 
 # ---- discover.py: competitors jaate shodhva mate ----
 discovery:
   days: 30
-  region: "IN"
-  language: "hi"
+  region: "US"
+  language: "en"
   queries:
-    - "personal finance hindi"
-    - "share market hindi"
-    - "stock market for beginners hindi"
-    - "mutual fund sip hindi"
-    - "paise kaise bachaye"
-    - "credit card tips hindi"
-    - "money facts hindi"
-    - "business case study hindi"
-    - "investment tips hindi"
-    - "loan emi tips hindi"
+    - "business case study"
+    - "rise and fall of company"
+    - "why this company failed"
+    - "how this brand makes money"
+    - "business documentary"
+    - "personal finance"
+    - "how to invest for beginners"
+    - "money mistakes"
+    - "credit score tips"
+    - "retirement savings 401k"
 
 analysis:
   lookback_days: 14          # chhella ketla divas na videos jovana
@@ -53,5 +57,5 @@ analysis:
 
 voice:
   # Free Microsoft Edge voices. List jova: edge-tts --list-voices
-  name: "hi-IN-MadhurNeural"   # male Hindi. Female: hi-IN-SwaraNeural
-  rate: "+8%"
+  name: "en-US-AndrewNeural"   # male US. Female: en-US-AvaNeural
+  rate: "+0%"
