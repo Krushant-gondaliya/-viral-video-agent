@@ -1,4 +1,4 @@
-# Script: The Rise and Fall of Toys "R" Us (longform, English, ~12 min)
+# Script: The Rise and Fall of Toys "R" Us (longform, English, ~9 min audio)
 
 Spoken text in full: `voiceover.txt` (~1,800 words) · Audio: `voiceover.mp3` · Subtitles: `voiceover.srt` · Shorts: `shorts.md`
 

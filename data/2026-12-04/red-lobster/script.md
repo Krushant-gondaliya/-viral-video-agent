@@ -1,4 +1,4 @@
-# Script: The Strange Collapse of Red Lobster (longform, English, ~12 min)
+# Script: The Strange Collapse of Red Lobster (longform, English, ~9 min audio)
 
 Spoken text in full: `voiceover.txt` · Audio: `voiceover.mp3` · Subtitles: `voiceover.srt` · Shorts: `shorts.md`
 
