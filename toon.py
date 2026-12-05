@@ -278,6 +278,26 @@ def building(pen, X, Y, w, h, wall, label=None, label_bg=None, label_col=(255, 2
     pen.rect(X - 50 * u, Y - h * 0.38 if not face_e else Y - 110 * u, X + 50 * u, Y, (120, 160, 210), 6 * u, 5 * u)
 
 
+
+def shrimp_draw(pen, X, Y, u, feelers=True):
+    """A C-shaped shrimp: curled segments (tail drawn first), tail fan, eye and feelers."""
+    import math as _m
+    pts = []
+    for j in range(9):
+        ang = _m.radians(190 + j * 27)
+        pts.append((X + 62 * u * _m.cos(ang), Y + 62 * u * _m.sin(ang), (42 - j * 2.6) * u))
+    tx, ty, _ = pts[-1]
+    a_ = _m.radians(190 + 9 * 27)
+    fx, fy = X + 62 * u * _m.cos(a_), Y + 62 * u * _m.sin(a_)
+    pen.poly([(tx, ty), (fx - 40 * u, fy + 10 * u), (fx - 5 * u, fy + 40 * u)], (240, 120, 70), 5 * u)
+    for cx_, cy_, rr in reversed(pts):
+        pen.ell(cx_, cy_, rr, rr, (247, 150, 90), 5 * u)
+    hx, hy, _ = pts[0]
+    pen.ell(hx - 10 * u, hy - 12 * u, 8 * u, 8 * u, (30, 30, 30), 0)
+    if feelers:
+        pen.line([(hx - 25 * u, hy - 15 * u), (hx - 95 * u, hy - 80 * u)], 4 * u)
+        pen.line([(hx - 28 * u, hy - 5 * u), (hx - 105 * u, hy - 35 * u)], 4 * u)
+
 def draw_item(pen, kind, X, Y, u, **k):
     label = k.get("label")
     if kind == "store":
@@ -537,7 +557,54 @@ def draw_item(pen, kind, X, Y, u, **k):
         for i in range(int(k.get("n", 14))):
             a = (i % 5) * 80 - 160
             b = -(i // 5) * 40 - 20
-            pen.arc(X + a * u, Y + b * u, 36 * u, 30 * u, 200, 520, 14 * u, COLORS["orange"])
+            shrimp_draw(pen, X + a * u, Y + b * u, u * 0.38, feelers=False)
+    elif kind == "lobster":
+        red = col(k.get("c"), COLORS["red"])
+        for side in (-1, 1):                                   # legs
+            for i in range(3):
+                pen.line([(X + side * 60 * u, Y + (i * 30 - 10) * u), (X + side * 130 * u, Y + (i * 40 + 20) * u)], 10 * u)
+        for i in range(4):                                     # tail segments
+            pen.ell(X, Y + (90 + i * 45) * u, (85 - i * 12) * u, 32 * u, red)
+        pen.poly([(X, Y + 250 * u), (X - 70 * u, Y + 300 * u), (X + 70 * u, Y + 300 * u)], red)
+        for side in (-1, 1):                                   # arms + claws
+            pen.tube([(X + side * 50 * u, Y - 40 * u), (X + side * 120 * u, Y - 110 * u), (X + side * 150 * u, Y - 180 * u)], 24 * u, red)
+            cx_, cy_ = X + side * 160 * u, Y - 240 * u
+            pen.ell(cx_, cy_, 60 * u, 75 * u, red)
+            pen.poly([(cx_ - 15 * u, cy_ - 70 * u), (cx_ + 15 * u, cy_ - 70 * u), (cx_, cy_ - 10 * u)], (255, 255, 255), 0)
+        pen.ell(X, Y, 85 * u, 110 * u, red)                    # body
+        for side in (-1, 1):                                   # antennae
+            pen.line([(X + side * 25 * u, Y - 100 * u), (X + side * 90 * u, Y - 260 * u)], 6 * u)
+        face(pen, X, Y - 30 * u, u * 0.9, k.get("face", "smile"))
+    elif kind == "shrimp":
+        n = int(k.get("n", 1))
+        for i in range(n):
+            sx_ = X + (i - (n - 1) / 2) * 190 * u
+            shrimp_draw(pen, sx_, Y, u)
+    elif kind == "crab":
+        c_ = COLORS["orange"]
+        for side in (-1, 1):
+            for i in range(3):
+                pen.line([(X + side * 80 * u, Y + (i * 20) * u), (X + side * 160 * u, Y + (i * 35 + 40) * u)], 10 * u)
+            pen.tube([(X + side * 90 * u, Y - 30 * u), (X + side * 150 * u, Y - 110 * u)], 20 * u, c_)
+            pen.ell(X + side * 160 * u, Y - 150 * u, 45 * u, 50 * u, c_)
+        pen.ell(X, Y, 130 * u, 80 * u, c_)
+        face(pen, X, Y - 10 * u, u * 0.8, k.get("face", "smile"))
+    elif kind == "biscuit":
+        n = int(k.get("n", 3))
+        for i in range(n):
+            bx = X + (i - (n - 1) / 2) * 140 * u
+            pen.ell(bx, Y, 75 * u, 55 * u, (235, 180, 90))
+            for j in range(4):
+                pen.ell(bx + (j * 30 - 45) * u, Y - (j % 2) * 15 * u, 8 * u, 6 * u, (250, 220, 90), 0)
+            pen.ell(bx - 20 * u, Y + 15 * u, 7 * u, 5 * u, COLORS["darkgreen"], 0)
+    elif kind == "tank":
+        pen.rect(X - 230 * u, Y - 300 * u, X + 230 * u, Y, (170, 215, 240), 8 * u, 8 * u)
+        pen.rect(X - 230 * u, Y - 40 * u, X + 230 * u, Y, (200, 190, 160), 0, 0)
+        for i in range(5):
+            pen.ell(X + (i * 70 - 150) * u, Y - (100 + (i % 3) * 50) * u, 10 * u, 10 * u, (230, 245, 255), 3 * u)
+        if label:
+            pen.rect(X - 120 * u, Y - 270 * u, X + 120 * u, Y - 200 * u, (255, 255, 255), 6 * u, 6 * u)
+            pen.text(X, Y - 235 * u, label, 50 * u, COLORS["red"])
     elif kind == "tree":
         for i, w_ in enumerate((260, 200, 140)):
             yy = Y - i * 110 * u

@@ -1,0 +1,157 @@
+# Red Lobster, one line per scene
+bg kind=street ; store c=red label=RED_LOBSTER x=.66 s=1.0 ; char x=.3 s=1.25 e=excited p=point look=1 shirt=orange
+bg kind=yellow ; shrimp x=.5 y=.45 s=1.6 n=3 ; char x=.15 s=1.2 e=excited p=up shirt=teal ; char x=.85 s=1.2 e=excited p=up look=-1 shirt=pink
+bg kind=room ; plate x=.6 y=.82 s=1.0 n=14 ; banner x=.6 y=.25 s=1 label=ALL_YOU_CAN_EAT_$20 ; char x=.22 s=1.3 e=happy p=hold look=1 shirt=orange
+bg kind=street ; store c=red label=RED_LOBSTER x=.72 s=.9 ; crowd x=.32 s=.7 n=6 e=excited spread=.5
+bg kind=room ; desk x=.5 s=1.2 ; plate x=.35 y=.6 s=.6 n=6 ; plate x=.65 y=.55 s=.6 n=6 ; plate x=.5 y=.45 s=.6 n=6 ; char x=.5 s=1.3 e=happy p=up shirt=red
+bg kind=room ; computer x=.68 s=1.1 label=99_PLATES ; plate x=.68 y=.88 s=.6 n=10 ; char x=.3 s=1.3 e=excited p=point look=1 shirt=purple
+bg kind=court ; gavel x=.62 y=.55 s=1.3 ; doc x=.36 y=.5 s=.9 label=BANKRUPT ; lobster x=.85 y=.5 s=.7 face=shocked
+bg kind=night ; shrimp x=.6 y=.45 s=1.5 n=1 ; text x=.6 y=.2 s=1 size=120 label=? ; char x=.25 s=1.3 e=think p=think look=1 shirt=gray hat=fedora
+bg kind=yellow ; doc x=.62 y=.5 s=1.2 label=THE_STORY ; char x=.3 s=1.3 e=smug p=hips look=1 shirt=teal
+bg kind=red ; shrimp x=.6 y=.5 s=1.4 n=1 ; store x=.82 s=.55 c=red label=RED_LOBSTER face=shocked ; char x=.25 s=1.2 e=shocked look=1 shirt=orange
+bg kind=office ; desk x=.5 s=1.2 ; doc x=.5 y=.48 s=.8 label=DEAL ; char x=.25 s=1.2 e=smug look=1 shirt=black tie=red glasses=1 ; char x=.75 s=1.2 e=smug look=-1 shirt=navy tie=red
+bg kind=yellow ; calendar x=.68 y=.5 s=1.1 label=BEFORE|2003 ; char x=.3 s=1.3 e=shocked p=facepalm look=1 shirt=red
+bg kind=office ; box x=.66 y=.8 s=.8 ; sign x=.85 s=.7 label=EXIT ; char x=.4 s=1.3 e=sad p=hold look=1 shirt=navy tie=red
+bg kind=chalk ; clock x=.6 y=.45 s=1.3 ; char x=.25 s=1.3 e=happy p=point look=1 shirt=teal
+bg kind=sky ; map x=.62 y=.5 s=1.1 ; tree x=.12 s=.9 ; char x=.3 s=1.2 e=happy p=wave look=1 shirt=orange
+bg kind=street ; store x=.68 s=.95 c=red label=SEAFOOD ; char x=.3 s=1.3 e=smile p=hips look=1 shirt=navy tie=red hat=fedora mustache=1
+bg kind=room ; lobster x=.62 y=.45 s=.8 face=smug ; char x=.3 s=1.25 e=smug look=1 shirt=black tie=red hat=top
+bg kind=sky ; bigstore x=.6 s=.8 c=navy label=FANCY_SEAFOOD ; char x=.18 s=1.1 e=smug look=1 shirt=black hat=top ; char x=.9 s=1.1 e=smug look=-1 shirt=purple dress=1
+bg kind=sky ; map x=.66 y=.5 s=1.0 n=8 ; char x=.25 s=1.25 e=excited p=point look=1 shirt=navy tie=red hat=fedora mustache=1
+bg kind=room ; desk x=.5 s=1.2 ; plate x=.5 y=.58 s=.6 n=6 ; char x=.2 s=1.0 e=happy shirt=red ; char x=.8 s=1.0 e=happy look=-1 shirt=blue ; char x=.42 s=.7 e=excited shirt=green
+bg kind=street ; store c=red label=RED_LOBSTER x=.6 s=1.15 ; lobster x=.2 y=.55 s=.75 face=happy
+bg kind=office ; bigstore x=.3 s=.6 c=navy label=GENERAL_MILLS ; arrow x=.5 y=.45 x2=.62 ; store c=red label=RED_LOBSTER x=.78 s=.6
+bg kind=sky ; map x=.6 y=.5 s=1.15 n=14 ; moneybag x=.15 y=.55 s=.9 label=$
+bg kind=street ; house x=.25 s=.8 ; house x=.75 s=.8 c=sky ; char x=.5 s=1.1 e=think p=think look=1 shirt=olive
+bg kind=room ; gift x=.2 y=.8 s=.8 ; desk x=.55 s=1.0 ; lobster x=.55 y=.45 s=.5 face=happy ; char x=.82 s=1.1 e=excited p=up look=-1 shirt=pink dress=1
+bg kind=yellow ; biscuit x=.6 y=.5 s=1.6 n=2 ; char x=.2 s=1.3 e=excited look=1 shirt=red
+bg kind=room ; desk x=.5 s=1.2 ; biscuit x=.5 y=.6 s=.8 n=3 ; char x=.18 s=1.1 e=happy p=give look=1 shirt=black ; char x=.82 s=1.1 e=excited look=-1 shirt=teal
+bg kind=street ; store c=red label=RED_LOBSTER x=.75 s=.8 ; biscuit x=.75 y=.3 s=.6 n=1 ; crowd x=.3 s=.7 n=5 e=excited spread=.4
+bg kind=sky ; map x=.6 y=.5 s=1.15 n=20 ; text x=.6 y=.15 s=1 size=110 c=red label=700
+bg kind=yellow ; podium x=.55 s=1.0 ; lobster x=.55 y=.38 s=.65 face=smug ; trophy x=.82 y=.6 s=.8
+bg kind=chalk ; calendar x=.62 y=.5 s=1.1 label=YEAR|2003 ; char x=.28 s=1.3 e=worried look=1 shirt=gray
+bg kind=yellow ; crab x=.55 y=.5 s=1.4 face=excited ; banner x=.55 y=.18 s=.9 label=ENDLESS_CRAB
+bg kind=room ; desk x=.55 s=1.2 ; crab x=.55 y=.55 s=.7 ; sign x=.85 s=.8 label=ONE_PRICE ; char x=.22 s=1.2 e=happy p=hold look=1 shirt=red
+bg kind=street ; store c=red label=RED_LOBSTER x=.7 s=.9 ; crowd x=.3 s=.7 n=5 e=happy spread=.4
+bg kind=office ; chart x=.6 y=.5 s=1.1 dir=up ; crab x=.25 y=.6 s=.7 face=smug
+bg kind=room ; plate x=.6 y=.8 s=.9 n=15 ; plate x=.6 y=.65 s=.8 n=12 ; char x=.25 s=1.3 e=excited p=up look=1 shirt=orange
+bg kind=red ; chart x=.6 y=.5 s=1.1 dir=down ; moneybag x=.22 y=.6 s=.8 label=$
+bg kind=office ; sign x=.82 s=.7 label=EXIT ; box x=.55 y=.82 s=.7 ; char x=.35 s=1.3 e=sad p=hold look=1 shirt=navy tie=red
+bg kind=chalk ; board x=.62 y=.45 s=1.1 label=ALL_YOU|CAN_EAT|MATH ; char x=.22 s=1.3 e=smile p=point look=1 shirt=teal
+bg kind=room ; char x=.5 s=1.3 e=neutral shirt=blue ; sign x=.82 s=.8 label=AVERAGE ; plate x=.25 y=.82 s=.6 n=5
+bg kind=room ; plate x=.3 y=.8 s=.6 n=5 ; plate x=.7 y=.8 s=.6 n=8 ; char x=.3 s=1.0 e=happy shirt=green ; char x=.7 s=1.0 e=happy look=-1 shirt=pink
+bg kind=room ; desk x=.55 s=1.1 ; cash x=.4 y=.55 s=.6 n=3 ; biscuit x=.65 y=.55 s=.5 n=2 ; char x=.85 s=1.1 e=smile look=-1 shirt=black
+bg kind=yellow ; plate x=.7 y=.82 s=.8 n=15 ; plate x=.7 y=.62 s=.8 n=15 ; char x=.7 s=.9 e=excited p=up shirt=red ; crowd x=.25 s=.7 n=4 e=neutral spread=.3
+bg kind=chalk ; checklist x=.62 y=.48 s=1.1 label=CHEAP_FOOD|AVERAGE_EATERS ; char x=.22 s=1.25 e=smile p=point look=1 shirt=teal
+bg kind=yellow ; crab x=.55 y=.5 s=1.1 face=smug ; sign x=.85 s=.8 label=$$$
+bg kind=room ; plate x=.5 y=.82 s=.9 n=15 ; char x=.5 s=1.3 e=excited p=up shirt=orange
+bg kind=street ; store c=red label=RED_LOBSTER x=.75 s=.85 ; crowd x=.3 s=.7 n=6 e=excited spread=.5
+bg kind=red ; hole x=.5 y=.85 s=1.2 ; crab x=.5 y=.45 s=.8 face=sad ; char x=.2 s=1.1 e=shocked look=1 shirt=gray
+bg kind=yellow ; bulb x=.6 y=.4 s=1.1 ; char x=.3 s=1.3 e=smug p=point look=1 shirt=teal
+bg kind=office ; doc x=.6 y=.5 s=1.1 label=THE_DEAL ; char x=.25 s=1.3 e=worried look=1 shirt=gray hat=fedora
+bg kind=yellow ; plate x=.5 y=.6 s=1.2 n=0 ; char x=.2 s=1.2 e=shrug p=shrug shirt=orange
+bg kind=office ; bigstore x=.3 s=.55 c=navy label=GENERAL_MILLS ; arrow x=.48 y=.45 x2=.6 ; bigstore x=.77 s=.55 c=darkgreen label=DARDEN
+bg kind=office ; board x=.65 y=.4 s=1.0 label=DARDEN ; char x=.3 s=1.3 e=happy p=point look=1 shirt=navy tie=red hat=fedora mustache=1
+bg kind=street ; store x=.25 s=.6 c=red label=RED_LOBSTER ; store x=.55 s=.6 c=darkgreen label=OLIVE_GARDEN ; store x=.83 s=.6 c=orange label=MORE
+bg kind=sky ; store c=red label=RED_LOBSTER x=.62 s=1.0 face=happy ; char x=.22 s=1.2 e=smile p=hips look=1 shirt=navy tie=red
+bg kind=street ; store x=.6 s=1.0 c=red label=RED_LOBSTER face=sad ; cloud x=.6 y=.15 s=.8 storm=1
+bg kind=street ; store x=.75 s=.7 c=red label=RED_LOBSTER ; char x=.25 s=1.1 e=neutral look=-1 shirt=purple hat=cap ; char x=.45 s=1.1 e=neutral look=-1 shirt=teal
+bg kind=room ; desk x=.5 s=1.1 ; clock x=.8 y=.3 s=.7 ; char x=.25 s=1.1 e=worried look=1 shirt=black
+bg kind=office ; chart x=.6 y=.5 s=1.15 dir=down ; char x=.22 s=1.2 e=worried look=1 shirt=navy tie=red
+bg kind=office ; char x=.2 s=1.1 e=angry p=point look=1 shirt=black tie=red ; char x=.4 s=1.1 e=angry p=point look=1 shirt=navy glasses=1 ; char x=.75 s=1.2 e=scared look=-1 shirt=gray tie=red
+bg kind=office ; store c=red label=RED_LOBSTER x=.3 s=.6 ; arrow x=.5 y=.45 x2=.62 ; bank x=.78 s=.6
+bg kind=yellow ; moneybag x=.6 y=.5 s=1.5 label=$2.1B ; char x=.22 s=1.3 e=shocked look=1 shirt=red
+bg kind=night ; doc x=.6 y=.5 s=1.1 label=THE_MOVE ; char x=.25 s=1.25 e=scared look=1 shirt=gray
+bg kind=street ; store c=red label=RED_LOBSTER x=.35 s=.75 ; store c=red label=RED_LOBSTER x=.78 s=.75
+bg kind=sky ; store c=red label=RED_LOBSTER x=.55 s=1.0 ; arrow x=.15 y=.8 x2=.3 ; char x=.12 s=1.1 e=smile p=point look=1 shirt=teal
+bg kind=office ; store c=red label=RED_LOBSTER x=.25 s=.6 ; arrow x=.45 y=.45 x2=.57 ; moneybag x=.75 y=.5 s=1.1 label=$1.5B
+bg kind=office ; cash x=.55 y=.6 s=1.0 n=5 ; char x=.25 s=1.2 e=smug look=1 shirt=black tie=red
+bg kind=chalk ; board x=.6 y=.45 s=1.15 label=SALE|LEASEBACK ; char x=.2 s=1.25 e=smile p=point look=1 shirt=teal
+bg kind=street ; house x=.6 s=1.0 ; sign x=.85 s=.8 label=FOR_RENT ; char x=.25 s=1.2 e=shrug p=shrug look=1 shirt=orange
+bg kind=yellow ; bubble x=.62 y=.35 s=1.1 think=1 label=? ; char x=.3 s=1.3 e=think p=think look=1 shirt=gray
+bg kind=sky ; store c=red label=RED_LOBSTER x=.62 s=1.0 face=happy ; key x=.2 y=.5 s=1.0
+bg kind=room ; desk x=.55 s=1.1 ; check x=.55 y=.45 s=.9 ; char x=.22 s=1.2 e=smile look=1 shirt=navy tie=red
+bg kind=office ; map x=.6 y=.5 s=1.1 n=16 ; envelope x=.15 y=.5 s=.8 label=RENT
+bg kind=room ; calendar x=.7 y=.45 s=1.0 label=RENT|DUE ; desk x=.35 s=1.0 ; char x=.12 s=1.0 e=sad look=1 shirt=black
+bg kind=office ; chart x=.6 y=.5 s=1.1 dir=up ; doc x=.2 y=.55 s=.8 label=LEASE
+bg kind=street ; house x=.3 s=.9 ; arrow x=.48 y=.5 x2=.6 ; stack x=.78 s=.9 n=9
+bg kind=street ; house x=.6 s=1.0 ; char x=.25 s=1.2 e=sad p=give look=1 shirt=orange ; envelope x=.4 y=.5 s=.6 label=RENT
+bg kind=yellow ; stack x=.65 s=1.0 n=10 ; char x=.3 s=1.3 e=excited p=up look=1 shirt=black tie=red glasses=1
+bg kind=red ; envelope x=.62 y=.5 s=1.1 label=RENT ; char x=.28 s=1.3 e=sad look=1 shirt=gray
+bg kind=night ; fire x=.62 y=.75 s=.9 ; char x=.28 s=1.3 e=scared look=1 shirt=gray
+bg kind=sky ; store c=red label=RED_LOBSTER x=.62 s=1.0 ; piggy x=.2 y=.65 s=.9
+bg kind=street ; bank x=.25 s=.65 ; arrow x=.45 y=.55 x2=.55 ; store c=red label=RED_LOBSTER x=.75 s=.7 ; cash x=.5 y=.35 s=.5 n=3
+bg kind=street ; hole x=.55 y=.88 s=1.2 ; char x=.25 s=1.2 e=shocked look=1 shirt=orange
+bg kind=red ; doc x=.6 y=.5 s=1.25 label=BILL ; lobster x=.2 y=.55 s=.7 face=sad
+bg kind=street ; store x=.3 s=.7 c=red label=RED_LOBSTER ; store x=.75 s=.7 c=green label=FAST_CASUAL
+bg kind=street ; store x=.65 s=1.0 c=green label=FAST_CASUAL face=happy ; crowd x=.25 s=.7 n=4 e=happy spread=.3
+bg kind=room ; desk x=.55 s=1.2 ; clock x=.8 y=.3 s=.6 ; char x=.3 s=1.2 e=happy p=give look=1 shirt=teal ; char x=.7 s=1.0 e=smile look=-1 shirt=green hat=cap
+bg kind=room ; desk x=.5 s=1.1 ; hourglass x=.75 y=.5 s=.8 ; char x=.25 s=1.1 e=sad look=1 shirt=purple
+bg kind=night ; store x=.6 s=1.0 c=red label=RED_LOBSTER face=sad ; char x=.15 s=.9 e=neutral shirt=gray
+bg kind=room ; desk x=.35 s=.9 ; desk x=.75 s=.9 ; envelope x=.35 y=.5 s=.5 label=RENT ; envelope x=.75 y=.5 s=.5 label=RENT
+bg kind=sky ; store c=red label=RED_LOBSTER x=.62 s=1.0 face=excited ; char x=.2 s=1.2 e=excited p=up shirt=red
+bg kind=night ; char x=.5 s=1.3 e=excited p=up shirt=gold dress=1 ; text x=.2 y=.3 s=1 size=140 label=~ ; text x=.82 y=.3 s=1 size=140 label=~
+bg kind=office ; chart x=.6 y=.5 s=1.15 dir=up ; text x=.6 y=.13 s=1 size=120 c=green label=+33% ; char x=.2 s=1.1 e=excited look=1 shirt=navy tie=red
+bg kind=street ; store x=.6 s=1.0 c=red label=RED_LOBSTER face=smug ; crowd x=.2 s=.7 n=3 e=excited spread=.2
+bg kind=yellow ; envelope x=.62 y=.5 s=1.0 label=RENT ; char x=.28 s=1.25 e=worried look=1 shirt=gold dress=1
+bg kind=street ; store c=red label=RED_LOBSTER x=.7 s=.9 ; char x=.25 s=1.3 e=smug p=wave look=1 shirt=black tie=red glasses=1
+bg kind=office ; bigstore x=.3 s=.6 c=teal label=THAI_UNION ; shrimp x=.3 y=.2 s=.6 n=2 ; arrow x=.52 y=.45 x2=.62 ; store x=.8 s=.55 c=red label=RED_LOBSTER
+bg kind=office ; key x=.6 y=.45 s=1.2 ; char x=.25 s=1.3 e=smug p=hold look=1 shirt=teal tie=red
+bg kind=sky ; bigstore x=.3 s=.55 c=teal label=SUPPLIER ; store x=.78 s=.6 c=red label=RED_LOBSTER ; truck x=.55 s=.6 label=SHRIMP
+bg kind=night ; bubble x=.62 y=.35 s=1.0 think=1 label=? ; char x=.3 s=1.3 e=think p=think look=1 shirt=gray hat=fedora
+bg kind=yellow ; shrimp x=.55 y=.45 s=1.3 n=2 ; char x=.2 s=1.1 e=smug look=1 shirt=teal tie=red ; lobster x=.85 y=.5 s=.6 face=worried
+bg kind=chalk ; calendar x=.6 y=.5 s=1.1 label=BACK_TO|2023 ; char x=.25 s=1.25 e=smile p=point look=1 shirt=teal
+bg kind=room ; banner x=.6 y=.25 s=.9 label=LIMITED_TIME ; plate x=.6 y=.8 s=.8 n=10 ; hourglass x=.18 y=.6 s=.8
+bg kind=street ; store c=red label=RED_LOBSTER x=.68 s=.95 ; sign x=.3 s=1.0 label=ENDLESS_SHRIMP_$20
+bg kind=yellow ; calendar x=.35 y=.5 s=.9 label=AGAIN|2003 ; crab x=.75 y=.55 s=.8 face=smug
+bg kind=room ; plate x=.35 y=.82 s=.7 n=15 ; plate x=.7 y=.82 s=.7 n=15 ; char x=.35 s=1.0 e=excited p=up shirt=red ; char x=.7 s=1.0 e=happy look=-1 shirt=blue
+bg kind=red ; chart x=.6 y=.5 s=1.1 dir=down ; lobster x=.2 y=.55 s=.65 face=shocked
+bg kind=office ; doc x=.62 y=.5 s=1.1 label=-$11M ; char x=.25 s=1.2 e=worried look=1 shirt=teal tie=red
+bg kind=yellow ; sign x=.4 s=1.0 label=$22 ; sign x=.7 s=1.0 label=$25 ; arrow x=.5 y=.4 x2=.6
+bg kind=street ; store x=.6 s=1.0 c=red label=RED_LOBSTER face=sad ; cloud x=.6 y=.12 s=.8 storm=1
+bg kind=street ; store x=.72 s=.8 c=red label=RED_LOBSTER face=shocked ; char x=.25 s=1.2 e=neutral p=wave look=-1 shirt=teal tie=red
+bg kind=office ; chart x=.6 y=.5 s=1.1 dir=down ; moneybag x=.2 y=.6 s=.7 label=-$
+bg kind=court ; doc x=.62 y=.5 s=1.0 label=COURT_FILING ; char x=.25 s=1.2 e=angry p=point look=1 shirt=black tie=red
+bg kind=office ; char x=.25 s=1.2 e=angry p=point look=1 shirt=teal tie=red ; char x=.7 s=1.1 e=worried look=-1 shirt=gray ; bubble x=.85 y=.3 s=.7 label=NO!
+bg kind=night ; char x=.35 s=1.3 e=think p=think look=1 shirt=brown hat=fedora ; doc x=.7 y=.5 s=.9 label=THAI_UNION
+bg kind=office ; char x=.45 s=1.3 e=smug p=shrug shirt=teal tie=red ; bubble x=.72 y=.3 s=.9 label=NOT_US
+bg kind=room ; envelope x=.4 y=.4 s=.7 label=RENT ; envelope x=.6 y=.55 s=.7 label=RENT ; envelope x=.8 y=.4 s=.7 label=RENT ; char x=.15 s=1.1 e=scared look=1 shirt=gray
+bg kind=night ; calendar x=.6 y=.5 s=1.1 label=MAY|2024 ; lobster x=.2 y=.55 s=.6 face=sad
+bg kind=street ; store x=.3 s=.7 c=red label=CLOSED face=sad ; store x=.75 s=.7 c=red label=CLOSED face=sad
+bg kind=street ; store x=.7 s=.9 c=red label=CLOSED ; char x=.3 s=1.2 e=shocked look=1 shirt=black ; char x=.12 s=1.1 e=sad look=1 shirt=red
+bg kind=room ; computer x=.62 s=1.1 label=AUCTION ; gavel x=.25 y=.55 s=.9
+bg kind=room ; tank x=.35 s=.9 label=FOR_SALE ; lobster x=.35 y=.6 s=.45 face=sad ; desk x=.75 s=.9 ; sign x=.75 s=.6 label=$50
+bg kind=court ; gavel x=.6 y=.55 s=1.3 ; doc x=.33 y=.5 s=.9 label=CHAPTER_11 ; lobster x=.85 y=.5 s=.6 face=sad
+bg kind=red ; tank x=.6 s=1.1 label=FOR_SALE ; lobster x=.6 y=.58 s=.45 face=sad ; char x=.2 s=1.1 e=sad look=1 shirt=black
+bg kind=sky ; bulb x=.6 y=.4 s=1.0 ; char x=.3 s=1.25 e=smile p=point look=1 shirt=teal
+bg kind=street ; store c=red label=RED_LOBSTER x=.68 s=.95 face=smile ; bank x=.22 s=.55
+bg kind=sky ; map x=.6 y=.5 s=1.1 n=6
+bg kind=office ; char x=.45 s=1.4 e=smile p=hips look=1 shirt=navy tie=gold ; podium x=.8 s=.6
+bg kind=office ; doc x=.6 y=.5 s=1.1 label=BAD_LEASE ; char x=.25 s=1.2 e=angry p=point look=1 shirt=navy tie=gold
+bg kind=street ; store x=.65 s=.9 c=red label=CLOSED face=sad ; char x=.25 s=1.2 e=neutral p=point look=1 shirt=navy tie=gold
+bg kind=room ; biscuit x=.5 y=.5 s=1.0 n=3 ; char x=.18 s=1.1 e=happy p=give look=1 shirt=navy tie=gold ; char x=.82 s=1.1 e=excited look=-1 shirt=pink
+bg kind=yellow ; text x=.62 y=.4 s=1 size=220 label=? ; lobster x=.3 y=.5 s=.7 face=worried
+bg kind=sky ; store c=red label=RED_LOBSTER x=.6 s=1.0 face=smile ; tree x=.15 s=.8
+bg kind=chalk ; board x=.62 y=.45 s=1.1 label=1|2|3 ; char x=.22 s=1.3 e=smile p=point look=1 shirt=teal
+bg kind=yellow ; weight x=.6 y=.55 s=1.1 label=FIXED ; char x=.25 s=1.2 e=worried look=1 shirt=orange
+bg kind=yellow ; shrimp x=.3 y=.45 s=.9 n=1 ; envelope x=.7 y=.45 s=1.0 label=RENT ; text x=.3 y=.75 s=1 size=90 c=green label=small ; text x=.7 y=.75 s=1 size=90 c=red label=HUGE
+bg kind=room ; weight x=.62 y=.6 s=1.0 label=PAYMENTS ; char x=.25 s=1.2 e=scared look=1 shirt=gray
+bg kind=red ; calendar x=.6 y=.5 s=1.0 label=BAD|MONTH ; char x=.25 s=1.2 e=sad p=facepalm look=1 shirt=gray
+bg kind=chalk ; calendar x=.6 y=.5 s=1.0 label=LEARN|2003 ; char x=.25 s=1.25 e=think p=think look=1 shirt=teal
+bg kind=yellow ; crab x=.6 y=.5 s=1.0 face=sad ; chart x=.25 y=.5 s=.7 dir=down
+bg kind=yellow ; crab x=.3 y=.5 s=.8 face=sad ; arrow x=.45 y=.5 x2=.55 ; shrimp x=.72 y=.5 s=1.0 n=1
+bg kind=office ; char x=.3 s=1.2 e=smug look=1 shirt=teal tie=red ; char x=.7 s=1.2 e=smug look=-1 shirt=teal tie=red
+bg kind=office ; moneybag x=.6 y=.5 s=1.0 label=? ; char x=.25 s=1.25 e=think p=think look=1 shirt=gray hat=fedora
+bg kind=yellow ; wallet x=.6 y=.5 s=1.3 glow=1 ; char x=.25 s=1.25 e=shocked p=point look=1 shirt=teal
+bg kind=room ; chart x=.62 y=.5 s=1.0 dir=down ; char x=.25 s=1.2 e=worried look=1 shirt=orange
+bg kind=room ; checklist x=.6 y=.48 s=1.1 label=RENT|CAR|SUBSCRIPTIONS|BNPL ; char x=.2 s=1.1 e=worried look=1 shirt=orange
+bg kind=yellow ; doc x=.35 y=.5 s=.8 label=LEASE ; store x=.75 s=.6 c=red label=RED_LOBSTER face=sad
+bg kind=room ; cash x=.6 y=.55 s=.9 n=5 ; char x=.25 s=1.25 e=happy look=1 shirt=orange
+bg kind=red ; fire x=.6 y=.8 s=1.0 ; char x=.25 s=1.25 e=scared look=1 shirt=orange
+bg kind=sky ; lobster x=.6 y=.5 s=.8 face=sad ; crowd x=.22 s=.7 n=3 e=sad spread=.2
+bg kind=yellow ; doc x=.4 y=.5 s=.8 label=PROMISE ; doc x=.6 y=.45 s=.8 label=PROMISE ; doc x=.8 y=.5 s=.8 label=PROMISE ; lobster x=.15 y=.55 s=.55 face=worried
+bg kind=room ; house x=.2 s=.6 ; char x=.5 s=1.0 e=smug shirt=teal tie=red ; plate x=.8 y=.82 s=.6 n=12 ; char x=.8 s=.9 e=excited p=up look=-1 shirt=red
+bg kind=yellow ; plate x=.62 y=.75 s=1.0 n=14 ; char x=.25 s=1.3 e=excited p=point look=1 shirt=teal
+bg kind=room ; bubble x=.62 y=.35 s=1.0 label=12_PLATES ; char x=.3 s=1.3 e=smug p=hips look=1 shirt=red
+bg kind=red ; banner x=.6 y=.4 s=1.1 label=SUBSCRIBE ; char x=.22 s=1.3 e=excited p=point look=1 shirt=teal
+bg kind=night ; char x=.5 s=1.3 e=smile p=wave shirt=white mustache=1 glasses=1 tie=black ; text x=.82 y=.3 s=1 size=140 label=62
